@@ -5,7 +5,7 @@ Sirve para dos cosas: (a) saber qué tiene que poder hacer aula-nuxt y (b) clasi
 
 **Clasificación:** `MVP` (primer entregable ejecutable) · `F2` (segunda oleada) · `F3` (tercera oleada) · `Después` (sin fecha) · `Descartado` (no se reimplementa; se justifica).
 
-Cifras de referencia del original: **267 tablas** en el esquema núcleo, **764 capacidades** declaradas, 23 actividades, 13 métodos de matriculación, 9 de autenticación, 17 tipos de pregunta, ~40 bloques.
+Cifras de referencia del original: **267 tablas** en el esquema núcleo, **764 capacidades** declaradas, **46 tipos de plugin**, 23 actividades, 13 métodos de matriculación, 9 de autenticación, 17 tipos de pregunta, 11 comportamientos de pregunta, ~40 bloques.
 
 ---
 
@@ -70,12 +70,12 @@ Cifras de referencia del original: **267 tablas** en el esquema núcleo, **764 c
 
 | Actividad | Qué es | Subplugins del original | Clasif. |
 |---|---|---|---|
-| `resource` (Archivo) | Archivo descargable o incrustado | — | **MVP** |
-| `page` (Página) | Página HTML dentro del curso | — | **MVP** |
-| `url` (URL) | Enlace externo | — | **MVP** |
-| `assign` (Tarea) | Entrega, flujo de calificación, rúbricas, extensiones, entrega en grupo | `assignsubmission` (file, onlinetext, comments), `assignfeedback` (comments, file, editpdf, offline) | **MVP** |
-| `forum` (Foro) | Discusiones, suscripción, resúmenes por correo, valoración, calificación por tipo | `forumreport` (summary) | **MVP** |
-| `quiz` (Cuestionario) | Intentos, comportamientos de pregunta, reglas de acceso, informes | `quiz` (report), `quizaccess` | **MVP** |
+| `resource` (Archivo) | Archivo descargable o incrustado | — | **MVP** → [ficha](req/mod-recursos.md) |
+| `page` (Página) | Página HTML dentro del curso | — | **MVP** → [ficha](req/mod-recursos.md) |
+| `url` (URL) | Enlace externo | — | **MVP** → [ficha](req/mod-recursos.md) |
+| `assign` (Tarea) | Entrega, flujo de calificación, rúbricas, extensiones, entrega en grupo | `assignsubmission` (file, onlinetext, comments), `assignfeedback` (comments, file, editpdf, offline) | **MVP** → [ficha](req/mod-assign.md) |
+| `forum` (Foro) | Discusiones, suscripción, resúmenes por correo, valoración, calificación por tipo | `forumreport` (summary) | **MVP** → [ficha](req/mod-forum.md) |
+| `quiz` (Cuestionario) | Intentos, comportamientos de pregunta, reglas de acceso, informes | `quiz` (report), `quizaccess` | **MVP** → [ficha](req/mod-quiz.md) |
 | `label` → `text`/`media` | Texto suelto en la página del curso | — | F2 |
 | `folder` (Carpeta) | Conjunto de archivos | — | F2 |
 | `choice` (Consulta) | Pregunta única de opción múltiple | — | F2 |
@@ -92,7 +92,7 @@ Cifras de referencia del original: **267 tablas** en el esquema núcleo, **764 c
 | `imscp` | Paquetes de contenido IMS | — | Descartado (obsoleto) |
 | `lti` (Herramienta externa) | Consumidor LTI 1.1 / 1.3 | `ltisource`, `ltiservice` | Después (ver P-05) |
 | `bigbluebuttonbn` | Videoconferencia BBB | `bbbext` | Después |
-| `qbank` | Contenedor de banco de preguntas compartido | — | F2 |
+| `qbank` | Contenedor de banco de preguntas compartido | — | F2 · el banco en sí es del núcleo → [ficha](req/mod-qbank.md) |
 
 ## 3. Tipos de pregunta (`question/type/`)
 
@@ -110,7 +110,51 @@ Cifras de referencia del original: **267 tablas** en el esquema núcleo, **764 c
 
 Comportamientos de pregunta a cubrir en MVP: `deferredfeedback`, `immediatefeedback`, `interactive`; el resto en F2.
 
-## 4. Lo que aula-nuxt añade sobre Moodle
+## 4. Otros tipos de plugin y subplugins
+
+Moodle declara **46 tipos de plugin** (`lib/classes/plugininfo/`). Los grandes están en las secciones anteriores; aquí van los restantes, para que el inventario quede cerrado.
+
+### 4.1 Tipos de plugin del núcleo
+
+| Tipo | Qué es | Plugins en el original | Clasificación en aula-nuxt |
+|---|---|---|---|
+| `qformat` | Importar y exportar preguntas | `xml`, `gift`, `aiken`, `blackboard_six`, `missingword`, `multianswer`, `xhtml` | **MVP** (importar Moodle XML y GIFT) · F2 (exportar) · Descartado el resto |
+| `qbank` | Extensiones del banco de preguntas | 19: `history`, `statistics`, `previewquestion`, `exporttoxml`, `importquestions`, `exportquestions`, `managecategories`, `editquestion`, `deletequestion`, `bulkmove`, `comment`, `customfields`, `tagquestion`, `usage`, `columnsortorder`, `viewcreator`, `viewquestionname`, `viewquestiontext`, `viewquestiontype` | **No se replica como tipo de plugin.** Las funciones imprescindibles (gestionar categorías, editar, borrar, previsualizar, importar) se integran en el núcleo del banco; `history`, `statistics` y `comment` quedan en F3 |
+| `qbehaviour` | Cómo se comporta una pregunta durante el intento | 11: `deferredfeedback`, `immediatefeedback`, `interactive`, `manualgraded`, `adaptive`, `adaptivenopenalty`, `interactivecountback`, `deferredcbm`, `immediatecbm`, `informationitem`, `missing` | **MVP:** `deferredfeedback`, `immediatefeedback`, `interactive`, `manualgraded` (lo exige Ensayo) e `informationitem` (lo exige Descripción) · F2: `adaptive`, `adaptivenopenalty`, `interactivecountback` · Descartados: los dos de certeza (`cbm`) |
+| `gradingform` | Métodos de calificación avanzada | `rubric`, `guide` | **F2.** Decisión a revisar: las rúbricas se usan mucho en Tarea, pero arrastran su propio editor, su propia interfaz de calificación y su propio modelo de datos. Si el profesorado las considera imprescindibles en el día uno, suben a MVP y la fase 7 crece unas 8 jornadas |
+| `editor` | Editor de texto enriquecido | `tiny`, `textarea` | **MVP como funcionalidad** (REQ-104), **no como punto de extensión.** Un solo editor; la extensibilidad, si llega, en F3 |
+| `theme` | Tema visual del sitio | `boost` | **Descartado como tipo de plugin.** Su función la cubre el design system en tres capas ([ADR-0002](../02-architecture/adr/0002-estrategia-design-system.md)): el tema es el paquete de tokens, y se cambia reasignando tokens semánticos, no instalando un plugin |
+| `gradeexport` | Exportar calificaciones | `txt`, `xls`, `ods`, `xml` | F2 (REQ-058), como función del libro, no como plugin |
+| `gradeimport` | Importar calificaciones | `csv`, `direct`, `xml` | F2 (REQ-058) |
+| `gradepenalty` | Penalización automática por entrega tardía | `duedate` | **F2.** Es reciente en el original (5.x) y es justo lo que hoy el profesorado resuelve a mano |
+| `profilefield` | Campos de perfil personalizados | `checkbox`, `datetime`, `menu`, `social`, `text`, `textarea` | F2 (REQ-098), unificado con `customfield` en un solo mecanismo de campos |
+| `antivirus` | Análisis de archivos subidos | `clamav` | **MVP como funcionalidad**, no como punto de extensión ([ADR-0009](../02-architecture/adr/0009-almacenamiento-archivos.md)). ClamAV detrás de una interfaz; otro motor sería sustituir una implementación |
+| `fileconverter` | Conversión de documentos | `unoconv`, `googledrive` | **Después.** Solo lo necesita la anotación de PDF (`assignfeedback_editpdf`), que también está en Después |
+| `cachelock` | Bloqueo distribuido de caché | `file` | **Descartado.** Lo cubre Redis ([ADR-0011](../02-architecture/adr/0011-sesiones-cache-colas.md)) |
+| `mlbackend` | Motores de aprendizaje automático | `php`, `python` | Después, con la analítica |
+| `h5plib` | Biblioteca H5P | `v124` | Después, con H5P |
+| `aiprovider` / `aiplacement` | Proveedores y puntos de uso de IA | varios | Después |
+| `mnetservice` | Servicios de federación MNet | `enrol` | Descartado (obsoleto en el propio Moodle) |
+| `webservice` | Protocolos de servicio web | `rest`, `soap` | Descartado como tipo. Se sustituye por la API REST propia (REQ-100) |
+| `local` | Extensión libre sin categoría | — | **MVP.** Se mantiene como tipo de módulo ([sistema-de-plugins.md](../02-architecture/sistema-de-plugins.md)) |
+| `coursereport` | Informes a nivel de curso | — (vacío en el original) | Descartado |
+| `dataformat` | Formatos de descarga tabular | `csv`, `excel`, `html`, `json`, `ods`, `pdf` | F2 (`csv` y `xlsx`) |
+| `calendartype` | Calendarios no gregorianos | `gregorian` | Descartado |
+| `cachestore` | Almacenes de caché | `file`, `redis`, `apcu`, `session`, `static` | MVP (memoria de proceso y Redis), no como punto de extensión |
+
+### 4.2 Subplugins de las actividades del MVP
+
+| Subplugin | Plugins en el original | Clasificación |
+|---|---|---|
+| `assignsubmission` | `file`, `onlinetext`, `comments` | **MVP:** `file`, `onlinetext` · F2: `comments` |
+| `assignfeedback` | `comments`, `file`, `editpdf`, `offline` | **MVP:** `comments`, `file` · F2: `offline` · Después: `editpdf` (arrastra `fileconverter`) |
+| `forumreport` | `summary` | F2 |
+| `quiz` (informes) | `overview`, `responses`, `statistics`, `grading` | **MVP:** `overview` · F2: `responses`, `grading` · F3: `statistics` |
+| `quizaccess` | reglas de acceso al cuestionario | **MVP:** contraseña, ventana temporal, número de intentos, tiempo entre intentos · F2: restricción por dirección de red, ventana segura |
+
+> Los tipos de subplugin se modelan como **puntos de extensión dentro del módulo**, no como tipos de plugin de primer nivel: un `assignsubmission` solo tiene sentido dentro de Tarea. El manifiesto del módulo los declara.
+
+## 5. Lo que aula-nuxt añade sobre Moodle
 
 | Añadido | Motivo |
 |---|---|
@@ -119,7 +163,7 @@ Comportamientos de pregunta a cubrir en MVP: `deferredfeedback`, `immediatefeedb
 | API REST propia tipada, con OpenAPI generado | Sustituye el subsistema de webservices del original |
 | Tipado estricto extremo a extremo (Prisma → Nitro → Vue) | [ADR-0007](../02-architecture/adr/0007-typescript-estricto.md) |
 
-## 5. Lo que se descarta y por qué
+## 6. Lo que se descarta y por qué
 
 | Descartado | Razón |
 |---|---|
@@ -129,5 +173,10 @@ Comportamientos de pregunta a cubrir en MVP: `deferredfeedback`, `immediatefeedb
 | MNet | Obsoleto en el propio Moodle |
 | SMS | Sin demanda; el canal es correo + notificación en la aplicación |
 | Portafolio, IMSCP | Sin demanda identificada |
+| Temas como plugin (`theme`) | Su función la cubre el design system en tres capas |
+| Protocolos de servicio web (`webservice`) | Se sustituyen por la API REST propia |
+| Bloqueo de caché (`cachelock`) | Lo cubre Redis |
+| Calendarios no gregorianos (`calendartype`) | Sin demanda |
+| Comportamientos de pregunta por certeza (`qbehaviour_*cbm`) | Sin demanda; añaden complejidad al intento |
 
 > Cualquier reclasificación de esta tabla exige actualizar [mvp.md](mvp.md), el [plan por fases](../07-management/plan-por-fases.md) y [TASKS.md](../plan/TASKS.md).

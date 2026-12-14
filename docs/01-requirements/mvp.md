@@ -20,7 +20,7 @@
 - Matriculación manual, por autoinscripción, por cohorte, por metacurso y de invitado.
 - Grupos, agrupamientos y modo de grupo.
 - Actividades: **Archivo, Página, URL, Tarea, Foro, Cuestionario**.
-- Banco de preguntas con 7 tipos (opción múltiple, verdadero/falso, respuesta corta, numérica, ensayo, emparejamiento, descripción) y 3 comportamientos.
+- Banco de preguntas **versionado** con 7 tipos (opción múltiple, verdadero/falso, respuesta corta, numérica, ensayo, emparejamiento, descripción), 5 comportamientos y importación desde Moodle XML y GIFT.
 - Libro de calificaciones: ítems, categorías, agregación, escalas, letras, informe del docente e informe del estudiante.
 - Finalización de actividad y restricciones de acceso (fecha, calificación, finalización, grupo, perfil).
 - Calendario y notificaciones por aplicación y correo.
