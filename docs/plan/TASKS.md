@@ -8,14 +8,14 @@ Estados: `todo` · `doing` · `done` · `blocked`. Plantilla en [`_template-tare
 
 | Fase | Tareas | Estado |
 |---|---|---|
-| 0 — Documentación | T-001 … T-003 | 2 de 3 `done` |
+| 0 — Documentación | T-001 … T-003 | `done` |
 | 1 — Esqueleto técnico | T-010 … T-012 | `todo` |
 | 2 — Núcleo | T-013 … T-017 | `todo` |
 | 3 — Acceso | T-020 … T-023 | `todo` |
 | 4 — Design system | T-030 … T-034 | `todo` |
 | 5 — Estructura académica | T-040 … T-053 | `todo` |
 | 6 — Calificaciones y reglas | T-060 … T-073 | `todo` |
-| 7 — Actividades del MVP | T-080 … T-087 | `todo` |
+| 7 — Actividades del MVP | T-080 … T-088 | `todo` |
 | 8 — Endurecimiento | T-090 … T-097 | `todo` |
 
 ---
@@ -33,13 +33,15 @@ Estados: `todo` · `doing` · `done` · `blocked`. Plantilla en [`_template-tare
 - **Criterios:** [x] Cada área MVP tiene REQ con criterios verificables · [x] No funcionales con presupuesto numérico
 
 ### T-003 — Fichas de los módulos del MVP
-- **Estado:** todo · **Fase:** 0 · **Depende de:** T-002
+- **Estado:** done · **Fase:** 0 · **Depende de:** T-002
 - Aplicar el [proceso de documentación](../01-requirements/proceso-documentar-actividad.md) a Archivo, Página, URL, Tarea, Foro, banco de preguntas y Cuestionario.
 - **Criterios:**
-  - [ ] Una ficha `req/mod-*.md` por módulo, completa.
-  - [ ] REQ-2xx derivados, con criterios verificables.
-  - [ ] Filas añadidas a `traceability.md`.
-- **Archivos:** `docs/01-requirements/req/mod-*.md`
+  - [x] Una ficha `req/mod-*.md` por módulo, completa: `mod-recursos`, `mod-assign`, `mod-forum`, `mod-qbank`, `mod-quiz`.
+  - [x] REQ-200 a REQ-279 derivados, con criterios verificables.
+  - [x] Filas añadidas a `traceability.md`.
+  - [x] Inventario cerrado: los 46 tipos de plugin del original clasificados, con los subplugins del MVP desglosados.
+  - [x] ADR-0013 escrito para el modelo de intentos del motor de preguntas.
+- **Archivos:** `docs/01-requirements/req/mod-*.md`, `docs/01-requirements/inventario-moodle.md`, `docs/02-architecture/adr/0013-motor-de-preguntas.md`
 
 ---
 
@@ -237,14 +239,49 @@ Todas con estado `todo` y fase 5.
 
 Cada una sigue el [proceso de documentación](../01-requirements/proceso-documentar-actividad.md) y se implementa como módulo.
 
-### T-080 — Archivo, Página y URL · **Depende de:** T-043, T-016 · **REQ:** REQ-2xx
-### T-081 — Editor enriquecido y sanitización · **Depende de:** T-033 · **REQ:** REQ-104
-### T-082 — Tarea: entregas · **Depende de:** T-080, T-016 · **Prueba:** E-04
-### T-083 — Tarea: calificación y retroalimentación · **Depende de:** T-082, T-061
-### T-084 — Valoraciones · **Depende de:** T-061 · **REQ:** REQ-096
-### T-085 — Foro · **Depende de:** T-084, T-072, T-052 · **Prueba:** E-05
-### T-086 — Banco de preguntas y 7 tipos · **Depende de:** T-043 · **Riesgo:** R-007
-### T-087 — Cuestionario: intentos, comportamientos, calificación · **Depende de:** T-086, T-061 · **Prueba:** E-06
+### T-080 — Archivo, Página y URL
+- **Estado:** todo · **Depende de:** T-043, T-016 · **Ficha:** [mod-recursos](../01-requirements/req/mod-recursos.md) · **REQ:** REQ-200 … REQ-204
+- Tres módulos sencillos que fijan el patrón de «actividad sin calificación».
+- **Criterios:** [ ] Los tres se crean, se editan y se borran · [ ] La URL rechaza esquemas no permitidos y direcciones de red privada · [ ] El archivo se sirve con comprobación de permisos y admite peticiones por rango.
+
+### T-081 — Editor enriquecido y sanitización
+- **Estado:** todo · **Depende de:** T-033 · **REQ:** REQ-104
+- **Criterios:** [ ] El HTML se sanitiza en servidor al guardar y al renderizar · [ ] Las imágenes incrustadas van al área de archivo correcta · [ ] Accesible por teclado.
+
+### T-082 — Tarea: entregas
+- **Estado:** todo · **Depende de:** T-080, T-016 · **Ficha:** [mod-assign](../01-requirements/req/mod-assign.md) · **REQ:** REQ-210 … REQ-214 · **Prueba:** E-04
+- Instancia, fechas, borradores, confirmación, tipos de entrega `text` y `file`, prórrogas.
+- **Criterios:** [ ] Pasada la fecha límite no se admite entrega, tampoco por la API · [ ] El borrador no figura como entregado · [ ] Las fechas crean y actualizan sus eventos de calendario.
+
+### T-083 — Tarea: calificación y retroalimentación
+- **Estado:** todo · **Depende de:** T-082, T-061 · **REQ:** REQ-215 … REQ-219 · **Prueba:** E-04
+- Lista de entregas, calificación, retroalimentación `comment` y `file`, reapertura de intentos, avisos.
+- **Criterios:** [ ] La calificación llega al libro sin pisar una sobrescritura · [ ] La lista con 200 matriculados cumple REQ-901 sin N+1 · [ ] Los avisos salen por worker.
+
+### T-084 — Valoraciones
+- **Estado:** todo · **Depende de:** T-061 · **REQ:** REQ-096, REQ-238
+- Subsistema del núcleo, no del foro: valoración con agregación que alimenta el libro.
+- **Criterios:** [ ] Las cinco agregaciones verificadas con pruebas de tabla · [ ] Nadie valora lo suyo.
+
+### T-085 — Foro
+- **Estado:** todo · **Depende de:** T-084, T-072, T-052 · **Ficha:** [mod-forum](../01-requirements/req/mod-forum.md) · **REQ:** REQ-230 … REQ-239 · **Prueba:** E-05, E-09
+- Los cinco tipos de foro, discusiones, respuestas anidadas, suscripción, resúmenes, leídos, moderación.
+- **Criterios:** [ ] Nadie recibe aviso de un mensaje que no podría leer, incluidos los de otros grupos · [ ] El borrado de un mensaje con respuestas conserva el hilo · [ ] `qanda` oculta las respuestas ajenas hasta publicar.
+
+### T-086 — Banco y motor de preguntas
+- **Estado:** todo · **Depende de:** T-043 · **Ficha:** [mod-qbank](../01-requirements/req/mod-qbank.md) · **ADR:** 0013 · **REQ:** REQ-250 … REQ-257 · **Riesgo:** R-007
+- Subsistema del núcleo (`core/question`): categorías, entradas versionadas, 7 tipos de pregunta, 5 comportamientos, motor de intentos por pasos.
+- **Criterios:** [ ] Editar una pregunta ya usada crea versión y no altera los intentos pasados · [ ] Un intento se reconstruye exactamente desde sus pasos · [ ] Recalificar añade pasos, no modifica ninguno · [ ] Cada tipo declara el esquema de sus datos de paso · [ ] Pruebas de tabla por tipo de pregunta.
+
+### T-087 — Cuestionario
+- **Estado:** todo · **Depende de:** T-086, T-061 · **Ficha:** [mod-quiz](../01-requirements/req/mod-quiz.md) · **REQ:** REQ-270 … REQ-279 · **Prueba:** E-06
+- Estructura, reglas de acceso, intentos, opciones de revisión, vencimiento, calificación manual, informe.
+- **Criterios:** [ ] Pruebas de tabla de los cuatro momentos de revisión por los siete elementos · [ ] El cierre por vencimiento lo hace una tarea programada, no una visita a la página · [ ] El tiempo restante se calcula en el servidor.
+
+### T-088 — Importación de preguntas
+- **Estado:** todo · **Depende de:** T-086 · **REQ:** REQ-255
+- Formatos Moodle XML y GIFT.
+- **Criterios:** [ ] Un archivo con errores no importa nada y señala la línea · [ ] Se previsualiza antes de confirmar · [ ] Los archivos grandes se procesan en un worker.
 
 ---
 

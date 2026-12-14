@@ -28,4 +28,53 @@
 | REQ-903 Seguridad | — | T-094 | — | pendiente |
 | REQ-906 Regla de capas | ADR-0002 | T-032 | lint | pendiente |
 
-> Las filas de las actividades (REQ-2xx) se añaden al documentar cada módulo, siguiendo el [proceso](../01-requirements/proceso-documentar-actividad.md).
+
+## Actividades del MVP
+
+| REQ | Diseño / ADR | Tarea | Prueba | Estado |
+|---|---|---|---|---|
+| REQ-200 Publicar un archivo | ADR-0009 | T-080 | — | pendiente |
+| REQ-201 Modo de visualización | — | T-080 | — | pendiente |
+| REQ-202 Acceso al archivo | ADR-0009 | T-080 | — | pendiente |
+| REQ-203 Página de contenido | — | T-080, T-081 | — | pendiente |
+| REQ-204 Enlace externo | — | T-080 | — | pendiente |
+| REQ-210 Crear una tarea | — | T-082 | E-04 | pendiente |
+| REQ-211 Borrador de entrega | ADR-0009 | T-082 | E-04 | pendiente |
+| REQ-212 Confirmar la entrega | — | T-082 | E-04 | pendiente |
+| REQ-213 Plazos | — | T-082 | E-04 | pendiente |
+| REQ-214 Prórroga individual | — | T-082 | — | pendiente |
+| REQ-215 Lista de entregas | — | T-083 | — | pendiente |
+| REQ-216 Calificar y dar retroalimentación | — | T-083 | E-04 | pendiente |
+| REQ-217 Reapertura de intentos | — | T-083 | — | pendiente |
+| REQ-218 Vista del estudiante | — | T-083 | E-04 | pendiente |
+| REQ-219 Avisos de tarea | ADR-0011 | T-083 | — | pendiente |
+| REQ-230 Tipos de foro | — | T-085 | — | pendiente |
+| REQ-231 Iniciar discusión | — | T-085 | E-09 | pendiente |
+| REQ-232 Responder | — | T-085 | E-05 | pendiente |
+| REQ-233 Editar y borrar | — | T-085 | — | pendiente |
+| REQ-234 Adjuntos en foro | ADR-0009 | T-085 | — | pendiente |
+| REQ-235 Suscripción | — | T-085 | — | pendiente |
+| REQ-236 Avisos y resúmenes | ADR-0011 | T-085 | E-05 | pendiente |
+| REQ-237 Seguimiento de leídos | — | T-085 | — | pendiente |
+| REQ-238 Valoración de aportaciones | — | T-084 | — | pendiente |
+| REQ-239 Moderación | — | T-085 | — | pendiente |
+| REQ-250 Categorías de preguntas | — | T-086 | — | pendiente |
+| REQ-251 Crear una pregunta | — | T-086 | E-06 | pendiente |
+| REQ-252 Versionado de preguntas | ADR-0013 | T-086 | — | pendiente |
+| REQ-253 Previsualización | — | T-086 | — | pendiente |
+| REQ-254 Mover y borrar preguntas | — | T-086 | — | pendiente |
+| REQ-255 Importar preguntas | — | T-088 | — | pendiente |
+| REQ-256 Responder una pregunta | ADR-0013 | T-086 | E-06 | pendiente |
+| REQ-257 Reconstrucción y recalificación | ADR-0013 | T-086 | — | pendiente |
+| REQ-270 Crear un cuestionario | — | T-087 | E-06 | pendiente |
+| REQ-271 Armar el cuestionario | — | T-087 | E-06 | pendiente |
+| REQ-272 Notas del cuestionario | — | T-087 | — | pendiente |
+| REQ-273 Opciones de revisión | — | T-087 | tabla de revisión | pendiente |
+| REQ-274 Empezar un intento | ADR-0013 | T-087 | E-06 | pendiente |
+| REQ-275 Durante el intento | ADR-0013 | T-087 | E-06 | pendiente |
+| REQ-276 Enviar el intento | — | T-087 | E-06 | pendiente |
+| REQ-277 Vencimiento | — | T-087 | — | pendiente |
+| REQ-278 Calificación manual | — | T-087 | — | pendiente |
+| REQ-279 Informe de intentos | — | T-087 | — | pendiente |
+
+> Las filas de los módulos de F2 y F3 se añaden al documentarlos, siguiendo el [proceso](../01-requirements/proceso-documentar-actividad.md).

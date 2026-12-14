@@ -14,7 +14,15 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versionado
 - Modelo de amenazas, métricas de calidad, estimación y runbooks de operación.
 - Plan de tareas T-001 a T-097 cubriendo las nueve fases hasta el MVP.
 
+- Fichas funcionales de los módulos del MVP (T-003): Archivo/Página/URL, Tarea, Foro, banco y motor de preguntas, y Cuestionario, cada una con entidades, ajustes, capacidades, integración con el núcleo, puntos de extensión y diferencias deliberadas respecto a Moodle.
+- Requisitos REQ-200 a REQ-279 derivados de esas fichas, con criterios de aceptación verificables, y sus filas en la matriz de trazabilidad.
+- ADR-0013: el estado de una pregunta en un intento se deriva de pasos inmutables, con la justificación de por qué los pares nombre/valor son admisibles ahí y no en el resto del esquema.
+- Tarea T-088 para la importación de preguntas en Moodle XML y GIFT.
+
 ### Cambiado
 - ADR-0002 pasa de Propuesto a **Aceptado**: estrategia híbrida de design system.
 - `AGENTS.md` reescrito con las reglas, las decisiones tomadas y las preguntas abiertas que pueden bloquear.
 - Plan por fases reorganizado en nueve fases, con permisos y sistema de módulos antes que cualquier funcionalidad visible.
+- Inventario de Moodle cerrado: se añadieron los 23 tipos de plugin que faltaban por clasificar (`qformat`, `qbank`, `qbehaviour`, `gradingform`, `editor`, `theme`, `gradepenalty`, `fileconverter`, `cachelock` y el resto) y se desglosaron los subplugins de las actividades del MVP.
+- El MVP incorpora la importación de preguntas desde Moodle XML y GIFT, y pasa de 3 a 5 comportamientos de pregunta: `manualgraded` lo exige Ensayo e `informationitem` lo exige Descripción.
+- Las tareas de la fase 7 pasan de una línea a tarea completa, con ficha, requisitos y criterios de aceptación.

@@ -34,3 +34,4 @@
 | [0010](adr/0010-integracion-srh.md) | Alta de usuarios desde SRH | Aceptado |
 | [0011](adr/0011-sesiones-cache-colas.md) | Redis para sesiones, caché y colas | Aceptado |
 | [0012](adr/0012-internacionalizacion.md) | Internacionalización | Aceptado |
+| [0013](adr/0013-motor-de-preguntas.md) | Motor de preguntas: intentos como registro de pasos | Aceptado |

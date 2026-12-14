@@ -33,6 +33,7 @@ No es un port de Moodle. Es una reimplementación: se toman sus **requisitos, su
 | 14 | Documentación y plan alineados a SWEBOK v4, con trazabilidad REQ → ADR → T-xxx → prueba | [AGENTS.md](../AGENTS.md) |
 | 15 | MVP ejecutable: núcleo + Recurso/Página/URL, Tarea, Foro y Cuestionario | [mvp.md](01-requirements/mvp.md) |
 | 16 | El paquete de tokens y la librería de componentes se crean **desde cero** (no se migran librerías previas) | [ADR-0002](02-architecture/adr/0002-estrategia-design-system.md) |
+| 17 | El estado de una pregunta en un intento se deriva de pasos inmutables, no se almacena | [ADR-0013](02-architecture/adr/0013-motor-de-preguntas.md) |
 
 ## Punto de partida
 

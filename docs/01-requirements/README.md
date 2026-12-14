@@ -25,7 +25,11 @@
 | REQ-070 … 079 | Calendario, mensajería, notificaciones | [req/calendario-y-mensajes.md](req/calendario-y-mensajes.md) |
 | REQ-080 … 089 | Plataforma: eventos, log, cron, caché, plugins | [req/plataforma.md](req/plataforma.md) |
 | REQ-090 … 109 | Administración, privacidad, informes | [req/administracion.md](req/administracion.md) |
-| REQ-200 … | Actividades, un bloque de 10 por módulo | `req/mod-*.md` |
+| REQ-200 … 209 | Archivo, Página y URL | [req/mod-recursos.md](req/mod-recursos.md) |
+| REQ-210 … 229 | Tarea | [req/mod-assign.md](req/mod-assign.md) |
+| REQ-230 … 249 | Foro | [req/mod-forum.md](req/mod-forum.md) |
+| REQ-250 … 269 | Banco y motor de preguntas | [req/mod-qbank.md](req/mod-qbank.md) |
+| REQ-270 … 289 | Cuestionario | [req/mod-quiz.md](req/mod-quiz.md) |
 | REQ-900 … | No funcionales | [no-funcionales.md](no-funcionales.md) |
 
 Regla: **un requisito sin prueba, o una tarea sin requisito, es un defecto de documentación.** Se controla en [traceability.md](../04-testing/traceability.md).
