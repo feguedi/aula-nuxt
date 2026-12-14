@@ -1,0 +1,268 @@
+# Tareas
+
+Estados: `todo` · `doing` · `done` · `blocked`. Plantilla en [`_template-tarea.md`](_template-tarea.md).
+
+**Cómo se trabaja:** toma una tarea `todo` cuyas dependencias estén `done`, ponla en `doing`, crea la rama `feat/T-xxx-slug`, cumple sus criterios y el [Definition of Done](../07-management/definition-of-done.md), y ponla en `done`.
+
+## Resumen
+
+| Fase | Tareas | Estado |
+|---|---|---|
+| 0 — Documentación | T-001 … T-003 | 2 de 3 `done` |
+| 1 — Esqueleto técnico | T-010 … T-012 | `todo` |
+| 2 — Núcleo | T-013 … T-017 | `todo` |
+| 3 — Acceso | T-020 … T-023 | `todo` |
+| 4 — Design system | T-030 … T-034 | `todo` |
+| 5 — Estructura académica | T-040 … T-053 | `todo` |
+| 6 — Calificaciones y reglas | T-060 … T-073 | `todo` |
+| 7 — Actividades del MVP | T-080 … T-087 | `todo` |
+| 8 — Endurecimiento | T-090 … T-097 | `todo` |
+
+---
+
+## Fase 0 — Documentación y decisiones
+
+### T-001 — Inventario de Moodle y clasificación
+- **Estado:** done · **Fase:** 0 · **Depende de:** —
+- Barrer el repositorio original y clasificar cada pieza.
+- **Criterios:** [x] Todas las áreas clasificadas · [x] Cifras de referencia verificadas contra el código
+- **Archivos:** `docs/01-requirements/inventario-moodle.md`
+
+### T-002 — Requisitos del MVP y no funcionales
+- **Estado:** done · **Fase:** 0 · **Depende de:** T-001
+- **Criterios:** [x] Cada área MVP tiene REQ con criterios verificables · [x] No funcionales con presupuesto numérico
+
+### T-003 — Fichas de los módulos del MVP
+- **Estado:** todo · **Fase:** 0 · **Depende de:** T-002
+- Aplicar el [proceso de documentación](../01-requirements/proceso-documentar-actividad.md) a Archivo, Página, URL, Tarea, Foro, banco de preguntas y Cuestionario.
+- **Criterios:**
+  - [ ] Una ficha `req/mod-*.md` por módulo, completa.
+  - [ ] REQ-2xx derivados, con criterios verificables.
+  - [ ] Filas añadidas a `traceability.md`.
+- **Archivos:** `docs/01-requirements/req/mod-*.md`
+
+---
+
+## Fase 1 — Esqueleto técnico
+
+### T-010 — Scaffold del monorepo
+- **Estado:** todo · **Fase:** 1 · **Depende de:** —
+- pnpm workspaces, Nuxt 4, TypeScript estricto, ESLint, Stylelint, Prettier, Vitest, Playwright, Prisma.
+- **Criterios:**
+  - [ ] `pnpm dev`, `build`, `lint`, `typecheck`, `test`, `verify` funcionan.
+  - [ ] `tsconfig` con `strict`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`.
+  - [ ] Estructura igual a [estructura-repo.md](../03-construction/estructura-repo.md).
+  - [ ] Comandos documentados en `AGENTS.md` y en `entorno-desarrollo.md`.
+- **REQ:** REQ-906 · **ADR:** 0007
+
+### T-011 — Infraestructura local y validación de entorno
+- **Estado:** todo · **Fase:** 1 · **Depende de:** T-010
+- `docker-compose` con Postgres, Redis y ClamAV; validación tipada de variables de entorno al arrancar.
+- **Criterios:**
+  - [ ] `docker compose up -d` levanta los tres servicios.
+  - [ ] Falta una variable obligatoria → el proceso no arranca y dice cuál.
+  - [ ] `/healthz` y `/readyz` responden.
+- **REQ:** REQ-907
+
+### T-012 — CI y recorrido vertical desechable
+- **Estado:** todo · **Fase:** 1 · **Depende de:** T-011
+- Flujo de CI con los trabajos bloqueantes; y una pantalla mínima que lee de Postgres y comprueba un permiso de mentira, para validar que el stack encaja. **Se borra al terminar la fase 2.**
+- **Criterios:**
+  - [ ] CI en verde sobre `main`.
+  - [ ] Las pruebas de API corren contra Postgres y Redis efímeros.
+- **REQ:** REQ-902
+
+---
+
+## Fase 2 — Núcleo
+
+### T-013 — Contextos
+- **Estado:** todo · **Fase:** 2 · **Depende de:** T-012
+- Jerarquía con ruta materializada, creación y borrado en cascada, recálculo al mover.
+- **Criterios:**
+  - [ ] Crear curso crea su contexto con la ruta correcta.
+  - [ ] Mover un curso recalcula las rutas de su contexto y de sus módulos.
+  - [ ] Borrar un contexto borra en cascada asignaciones, anulaciones y archivos.
+- **REQ:** REQ-010 · **ADR:** 0008
+
+### T-014 — Roles, capacidades y `can()`
+- **Estado:** todo · **Fase:** 2 · **Depende de:** T-013
+- **La tarea más importante del proyecto.** Resolución con los cuatro valores, herencia, anulaciones, prevención de escalada, caché con invalidación por evento.
+- **Criterios:**
+  - [ ] Batería de pruebas de tabla con las combinaciones de los cuatro valores en tres niveles.
+  - [ ] `prohibir` no se puede revertir en un nivel inferior.
+  - [ ] Nadie puede otorgar por anulación una capacidad que no posee.
+  - [ ] Cambiar una asignación invalida la caché en todas las réplicas.
+  - [ ] Resolución en lote para una página con 50 comprobaciones en una sola consulta.
+- **REQ:** REQ-011 … REQ-014 · **ADR:** 0008 · **Riesgo:** R-005
+
+### T-015 — Eventos, registro y tareas
+- **Estado:** todo · **Fase:** 2 · **Depende de:** T-013
+- Bus de eventos tipado, almacén de registro, planificador con bloqueo distribuido, colas con reintentos.
+- **Criterios:**
+  - [ ] Un observador que falla no tumba la petición.
+  - [ ] Con dos réplicas de worker, una tarea programada se ejecuta exactamente una vez.
+  - [ ] Un trabajo fallido reintenta con retroceso exponencial y acaba en la cola de fallidos.
+- **REQ:** REQ-080 … REQ-083 · **ADR:** 0003, 0011
+
+### T-016 — API de archivos
+- **Estado:** todo · **Fase:** 2 · **Depende de:** T-014
+- Contenido por hash, registros por contexto, borradores, cuotas, antivirus, recolección.
+- **Criterios:**
+  - [ ] Dos subidas idénticas → un solo contenido almacenado.
+  - [ ] La descarga comprueba capacidad sobre el contexto del archivo.
+  - [ ] Archivo infectado → bloqueado, notificado, registrado.
+  - [ ] Los borradores caducados se limpian con una tarea programada.
+- **REQ:** REQ-040 … REQ-044 · **ADR:** 0009
+
+### T-017 — Sistema de módulos
+- **Estado:** todo · **Fase:** 2 · **Depende de:** T-014, T-015
+- Manifiesto, descubrimiento, migraciones por módulo, activar y desactivar en caliente, aislamiento verificado por lint.
+- **Criterios:**
+  - [ ] Un módulo de ejemplo se instala, activa, desactiva y desinstala desde administración.
+  - [ ] Desactivado: sus rutas dan 404, sus tareas no se planifican, sus datos se conservan.
+  - [ ] El núcleo no importa de ningún módulo (lint).
+  - [ ] Un módulo no importa de otro módulo (lint).
+- **REQ:** REQ-086 … REQ-089 · **ADR:** 0006
+
+---
+
+## Fase 3 — Acceso
+
+### T-020 — Acceso con Google y sesión
+- **Estado:** todo · **Fase:** 3 · **Depende de:** T-014
+- Flujo OIDC con PKCE y `state`, sesión en Redis, cierre de sesión, lista de dominios permitidos, proveedor simulado para desarrollo.
+- **Criterios:**
+  - [ ] Cuenta del dominio permitido entra; fuera de él, se rechaza sin crear cuenta.
+  - [ ] `state` inválido → se aborta.
+  - [ ] Cerrar sesión invalida en servidor.
+  - [ ] El esquema no tiene ningún campo de contraseña.
+  - [ ] `AUTH_DEV_PROVIDER` no arranca con `NODE_ENV=production`.
+- **REQ:** REQ-006, REQ-007 · **ADR:** 0005 · **Prueba:** E-01
+
+### T-021 — Invitaciones para externos
+- **Estado:** todo · **Fase:** 3 · **Depende de:** T-020
+- **Criterios:**
+  - [ ] Invitación vigente → se crea la cuenta y la invitación pasa a consumida.
+  - [ ] Invitación consumida o caducada → acceso denegado.
+  - [ ] El externo ya dado de alta entra sin invitación nueva.
+- **REQ:** REQ-008 · **Prueba:** E-02
+
+### T-022 — Integración con SRH
+- **Estado:** todo · **Fase:** 3 · **Depende de:** T-020 · **Bloqueada por:** pregunta abierta P-02
+- Adaptador aislado, tiempos de espera, reintentos, cortocircuito, tarea de resincronización.
+- **Criterios:**
+  - [ ] Alta institucional rellena los datos desde SRH.
+  - [ ] SRH caído → no se crea cuenta a medias; se deniega con mensaje claro y se registra.
+  - [ ] El token no aparece en registros ni en errores.
+  - [ ] Los campos propiedad de SRH son de solo lectura en el perfil.
+- **REQ:** REQ-009 · **ADR:** 0010 · **Riesgo:** R-012
+
+### T-023 — Perfil, preferencias y gestión de personas
+- **Estado:** todo · **Fase:** 3 · **Depende de:** T-022
+- **REQ:** REQ-002 … REQ-005, REQ-091
+
+---
+
+## Fase 4 — Design system
+
+### T-030 — Paquete de tokens
+- **Estado:** todo · **Fase:** 4 · **Depende de:** T-010 · **Bloqueada por:** pregunta abierta P-01
+- Escala de Carbon + paleta institucional, en dos niveles (primitivos y semánticos), con temas claro y oscuro.
+- **Criterios:**
+  - [ ] Tokens exportados como variables CSS, documentados con ejemplos.
+  - [ ] Cambiar de tema solo reasigna semánticos.
+  - [ ] Todos los pares de color del tema cumplen el contraste de REQ-900.
+- **ADR:** 0002 · **Riesgo:** R-014
+
+### T-031 — Catálogo de componentes
+- **Estado:** todo · **Fase:** 4 · **Depende de:** T-030
+- Storybook o Histoire, con ficha, prueba visual y prueba de axe por componente.
+
+### T-032 — Regla de capas en lint
+- **Estado:** todo · **Fase:** 4 · **Depende de:** T-030
+- **Criterios:**
+  - [ ] Un import de `@carbon/*` desde la app hace fallar el lint.
+  - [ ] Un valor de color o espacio crudo fuera de los tokens hace fallar Stylelint.
+  - [ ] Un componente que usa un token primitivo hace fallar Stylelint.
+- **REQ:** REQ-906 · **ADR:** 0002 · **Riesgo:** R-004
+
+### T-033 — Componentes base
+- **Estado:** todo · **Fase:** 4 · **Depende de:** T-031, T-032
+- Botón, enlace, campos, selección, casilla, interruptor, etiqueta, notificación, migas, pestañas, acordeón, modal, menú, paginación, tarjeta, lista, progreso, esqueleto.
+- **Criterios:** [ ] Cada uno con ficha, prueba visual, prueba de teclado y prueba de axe sin violaciones.
+- **REQ:** REQ-900
+
+### T-034 — Envoltorios de Carbon
+- **Estado:** todo · **Fase:** 4 · **Depende de:** T-033
+- Tabla de datos, selector de fecha, combobox, árbol, panel lateral: solo cliente, con esqueleto de carga.
+- **Criterios:** [ ] No provocan salto de diseño · [ ] No fallan en SSR · [ ] Su API no filtra la de Carbon.
+- **Riesgo:** R-003
+
+---
+
+## Fase 5 — Estructura académica
+
+### T-040 — Categorías · **Depende de:** T-013 · **REQ:** REQ-020, REQ-022
+### T-041 — Cursos · **Depende de:** T-040 · **REQ:** REQ-021, REQ-023, REQ-024 · **Prueba:** E-03
+### T-042 — Secciones y formatos · **Depende de:** T-041 · **REQ:** REQ-025, REQ-026
+### T-043 — Instancias de actividad y modo edición · **Depende de:** T-042, T-017 · **REQ:** REQ-027 … REQ-029
+### T-050 — Matriculación manual · **Depende de:** T-041, T-014 · **REQ:** REQ-030, REQ-031
+### T-051 — Autoinscripción, cohortes, metacurso, invitado · **Depende de:** T-050 · **REQ:** REQ-032 … REQ-034, REQ-038
+### T-052 — Grupos, agrupamientos y modo de grupo · **Depende de:** T-050 · **REQ:** REQ-035 … REQ-037 · **Prueba:** E-09
+### T-053 — Panel personal · **Depende de:** T-041 · **REQ:** REQ-101
+
+Todas con estado `todo` y fase 5.
+
+---
+
+## Fase 6 — Calificaciones y reglas
+
+### T-060 — Ítems y categorías de calificación
+- **Estado:** todo · **Depende de:** T-043 · **REQ:** REQ-050, REQ-051, REQ-054
+### T-061 — Motor de agregación
+- **Estado:** todo · **Depende de:** T-060 · **REQ:** REQ-052, REQ-053 · **Riesgo:** R-006
+- **Criterios:** [ ] Pruebas de tabla por estrategia · [ ] Una sobrescritura no se pisa · [ ] Solo se recalcula la rama afectada.
+### T-062 — Informes de calificaciones
+- **Estado:** todo · **Depende de:** T-061 · **REQ:** REQ-056, REQ-057
+### T-070 — Finalización de actividad · **Depende de:** T-043 · **REQ:** REQ-060, REQ-062
+### T-071 — Restricción de acceso · **Depende de:** T-070 · **REQ:** REQ-063, REQ-064 · **Prueba:** E-07
+- **Criterios:** [ ] La restricción se aplica también en la API, con prueba que lo intenta por acceso directo.
+### T-072 — Notificaciones y preferencias · **Depende de:** T-015 · **REQ:** REQ-073, REQ-074, REQ-076 · **Prueba:** E-05
+### T-073 — Calendario · **Depende de:** T-043 · **REQ:** REQ-070, REQ-071
+
+---
+
+## Fase 7 — Actividades del MVP
+
+Cada una sigue el [proceso de documentación](../01-requirements/proceso-documentar-actividad.md) y se implementa como módulo.
+
+### T-080 — Archivo, Página y URL · **Depende de:** T-043, T-016 · **REQ:** REQ-2xx
+### T-081 — Editor enriquecido y sanitización · **Depende de:** T-033 · **REQ:** REQ-104
+### T-082 — Tarea: entregas · **Depende de:** T-080, T-016 · **Prueba:** E-04
+### T-083 — Tarea: calificación y retroalimentación · **Depende de:** T-082, T-061
+### T-084 — Valoraciones · **Depende de:** T-061 · **REQ:** REQ-096
+### T-085 — Foro · **Depende de:** T-084, T-072, T-052 · **Prueba:** E-05
+### T-086 — Banco de preguntas y 7 tipos · **Depende de:** T-043 · **Riesgo:** R-007
+### T-087 — Cuestionario: intentos, comportamientos, calificación · **Depende de:** T-086, T-061 · **Prueba:** E-06
+
+---
+
+## Fase 8 — Endurecimiento y entrega
+
+### T-090 — Inventario de datos personales · **REQ:** REQ-904, REQ-099
+### T-091 — Administración del sitio · **REQ:** REQ-090, REQ-092
+### T-092 — Internacionalización completa · **REQ:** REQ-905 · **ADR:** 0012
+### T-093 — Auditoría de accesibilidad de las pantallas del MVP · **REQ:** REQ-900 · **Riesgo:** R-015
+### T-094 — Revisión de seguridad contra el modelo de amenazas · **REQ:** REQ-903
+- **Criterios:** [ ] Cada amenaza del modelo tiene su control verificado · [ ] Prueba que recorre el registro de rutas y falla si alguna no declara capacidad.
+### T-095 — Pruebas de carga y ajuste de rendimiento · **REQ:** REQ-901
+### T-096 — Despliegue de producción y respaldos · **REQ:** REQ-907
+- **Criterios:** [ ] Restauración ensayada con éxito siguiendo el runbook R-05.
+### T-097 — Documentación de usuario (estudiante, docente, administración)
+
+---
+
+## Oleadas siguientes
+
+Las tareas de F2 y F3 se crean al planificar cada oleada, partiendo de la clasificación del [inventario](../01-requirements/inventario-moodle.md).

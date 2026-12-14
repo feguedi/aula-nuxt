@@ -1,0 +1,13 @@
+### T-XXX — Título
+- **Estado:** todo | doing | done | blocked
+- **Fase:**
+- **Requisito(s):** REQ-xxx
+- **ADR:**
+- **Depende de:** T-xxx
+- **Bloqueada por:** (pregunta abierta, decisión externa)
+- **Riesgo asociado:** R-xxx
+- **Descripción:** qué hay que conseguir, no cómo.
+- **Criterios de aceptación:**
+  - [ ] Dado … cuando … entonces …
+- **Archivos probables:**
+- **Prueba(s):**
