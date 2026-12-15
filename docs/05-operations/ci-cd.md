@@ -1,5 +1,7 @@
 # Integración y entrega continuas
 
+![O-02 — De la rama a producción, con la misma imagen.](../assets/diagramas/o-02-entornos-y-entrega-continua.png)
+
 ## Integración (en cada pull request)
 
 | Trabajo | Bloquea |

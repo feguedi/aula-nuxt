@@ -39,6 +39,8 @@ Tres cosas distintas bajo un mismo techo:
 
 ## 4. Entidades y campos
 
+![D-08 — Banco de preguntas y motor de intentos con pasos inmutables.](../../assets/diagramas/d-08-banco-y-motor-de-preguntas.png)
+
 ### Banco
 
 | Entidad | Campos | Notas |

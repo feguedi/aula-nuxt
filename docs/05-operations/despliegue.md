@@ -4,6 +4,8 @@ Implementa [ADR-0003](../02-architecture/adr/0003-topologia-despliegue.md).
 
 ## Topología mínima
 
+![O-01 — Topología de despliegue en servidor propio.](../assets/diagramas/o-01-topologia-de-despliegue.png)
+
 ```
             ┌──────────────┐
   Internet ─│ Proxy inverso│ TLS, cabeceras, límite de frecuencia

@@ -1,5 +1,7 @@
 # Matriz de trazabilidad
 
+![R-02 — La cadena REQ → ADR → T-xxx → prueba.](../assets/diagramas/r-02-cadena-de-trazabilidad.png)
+
 `REQ → ADR/diseño → tarea → prueba`. Se actualiza al cerrar cada tarea; una fila sin prueba bloquea el Definition of Done.
 
 | REQ | Diseño / ADR | Tarea | Prueba | Estado |
@@ -27,7 +29,6 @@
 | REQ-901 Rendimiento | ADR-0003 | T-095 | k6 | pendiente |
 | REQ-903 Seguridad | — | T-094 | — | pendiente |
 | REQ-906 Regla de capas | ADR-0002 | T-032 | lint | pendiente |
-
 
 ## Actividades del MVP
 

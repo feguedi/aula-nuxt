@@ -2,6 +2,8 @@
 
 ## Nivel 1 — Contexto
 
+![A-01 — Contexto del sistema: quién usa aula-nuxt y con qué sistemas externos habla.](../assets/diagramas/a-01-contexto-del-sistema.png)
+
 ```
                        ┌──────────────────┐
                        │  Google Identity │  identidad (OIDC)
@@ -27,6 +29,8 @@
 
 ## Nivel 2 — Contenedores
 
+![A-02 — Contenedores: `web` y `worker` salen de la misma imagen; cambia el comando de arranque.](../assets/diagramas/a-02-contenedores.png)
+
 | Contenedor | Tecnología | Responsabilidad | Escala |
 |---|---|---|---|
 | **web** | Nuxt 4 + Nitro (Node 22) | SSR de la interfaz y API REST | Horizontal, sin estado |
@@ -39,6 +43,8 @@
 Ambos contenedores de aplicación se construyen desde **la misma imagen**; cambia el comando de arranque.
 
 ## Nivel 3 — Componentes dentro de `web`
+
+![A-03 — Componentes dentro de `web` y la regla de dependencias entre capas.](../assets/diagramas/a-03-componentes-web.png)
 
 ```
  app/                   Interfaz: páginas, layouts, composables     ← solo importa @aula/ui
@@ -74,6 +80,8 @@ Ambos contenedores de aplicación se construyen desde **la misma imagen**; cambi
 ```
 
 ### Flujo de una petición
+
+![A-04 — Flujo de una petición: validación en el límite y autorización en el servicio.](../assets/diagramas/a-04-flujo-peticion.png)
 
 ```
 Petición

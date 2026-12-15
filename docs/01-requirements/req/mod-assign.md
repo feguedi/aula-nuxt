@@ -22,6 +22,8 @@ El docente plantea un trabajo con una fecha de entrega; el estudiante entrega te
 
 ## 3. Casos de uso
 
+![U-02 — Casos de uso de Tarea.](../../assets/diagramas/u-02-casos-de-uso-tarea.png)
+
 | ID | Caso de uso | Actor | REQ |
 |---|---|---|---|
 | CU-01 | Crear una tarea con fechas y tipos de entrega | Docente | REQ-210 |
@@ -39,6 +41,8 @@ El docente plantea un trabajo con una fecha de entrega; el estudiante entrega te
 | CU-13 | Recibir aviso de entrega nueva | Docente | REQ-219 |
 
 ## 4. Entidades y campos
+
+![F-02 — Estados de una entrega.](../../assets/diagramas/f-02-estados-de-entrega.png)
 
 ### `mod_assign_instance`
 

@@ -31,6 +31,7 @@ LMS propio, equivalente funcional de Moodle, construido con Nuxt + TypeScript, P
 | `docs/06-config/` | Gestión de configuración | Versionado y changelog |
 | `docs/07-management/` | Gestión, calidad, seguridad, economía | Plan, DoD, riesgos, modelo de amenazas, métricas, estimación |
 | `docs/plan/` | Gestión | `TASKS.md` y plantilla |
+| `docs/assets/diagramas/` | — | Todos los diagramas en PNG, con su catálogo y el enlace al archivo de Figma |
 
 > El código aún no existe: la tarea **T-010** crea el esqueleto. Cuando exista, su estructura será la de [`estructura-repo.md`](docs/03-construction/estructura-repo.md).
 
@@ -47,6 +48,7 @@ LMS propio, equivalente funcional de Moodle, construido con Nuxt + TypeScript, P
 9. **No se inventan requisitos.** Lo que falte va a "Preguntas abiertas" de [`docs/00-contexto.md`](docs/00-contexto.md), y se continúa con una suposición explícita y registrada.
 10. **Idioma:** documentación, comentarios y cadenas de interfaz en español; identificadores, nombres de archivo y commits en inglés.
 11. **Accesibilidad WCAG 2.1 AA** como requisito, no como mejora posterior.
+12. **Los diagramas se dibujan en Figma**, se exportan a PNG a `docs/assets/diagramas/` y se enlazan desde el Markdown. No se usa Mermaid.
 
 ## Cómo trabajar
 

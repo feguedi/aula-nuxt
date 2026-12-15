@@ -22,6 +22,8 @@ Discusión asíncrona dentro del curso. El docente abre un foro de un tipo deter
 
 ## 3. Casos de uso
 
+![U-03 — Casos de uso de Foro.](../../assets/diagramas/u-03-casos-de-uso-foro.png)
+
 | ID | Caso de uso | Actor | REQ |
 |---|---|---|---|
 | CU-01 | Crear un foro eligiendo su tipo | Docente | REQ-230 |

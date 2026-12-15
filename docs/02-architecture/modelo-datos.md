@@ -21,6 +21,8 @@ Fuente de verdad: el esquema de Prisma en `prisma/schema.prisma` (núcleo) y `mo
 
 ### Identidad y acceso
 
+![D-01 — Identidad y acceso. No existe campo de contraseña en el esquema.](../assets/diagramas/d-01-identidad-y-acceso.png)
+
 | Entidad | Campos clave | Notas |
 |---|---|---|
 | `user` | `google_sub` único, `email` único, nombre, apellidos, foto, zona horaria, idioma, `is_suspended`, `srh_synced_at` | **Sin campo de contraseña.** Prohibido añadirlo |
@@ -30,6 +32,8 @@ Fuente de verdad: el esquema de Prisma en `prisma/schema.prisma` (núcleo) y `mo
 | `session` | En Redis, no en Postgres | [ADR-0011](adr/0011-sesiones-cache-colas.md) |
 
 ### Contextos y permisos
+
+![D-02 — Contextos, roles y capacidades.](../assets/diagramas/d-02-contextos-y-permisos.png)
 
 | Entidad | Campos clave | Notas |
 |---|---|---|
@@ -44,6 +48,8 @@ Fuente de verdad: el esquema de Prisma en `prisma/schema.prisma` (núcleo) y `mo
 
 ### Estructura académica
 
+![D-03 — Categorías, cursos, secciones y actividades.](../assets/diagramas/d-03-estructura-academica.png)
+
 | Entidad | Campos clave |
 |---|---|
 | `course_category` | `name`, `idnumber`, `parent_id`, `path`, `sort_order`, `is_visible` |
@@ -54,6 +60,8 @@ Fuente de verdad: el esquema de Prisma en `prisma/schema.prisma` (núcleo) y `mo
 > `course_module` guarda **lo común a toda actividad**; la tabla del módulo guarda lo suyo. Esa separación es exactamente lo que hace enchufables las actividades: el núcleo puede pintar, mover, ocultar y restringir una actividad sin saber qué es.
 
 ### Matriculación y grupos
+
+![D-04 — Matriculación, grupos y cohortes.](../assets/diagramas/d-04-matriculacion-y-grupos.png)
 
 | Entidad | Campos clave |
 |---|---|
@@ -69,6 +77,8 @@ Fuente de verdad: el esquema de Prisma en `prisma/schema.prisma` (núcleo) y `mo
 
 ### Archivos
 
+![D-05 — Archivos direccionados por contenido.](../assets/diagramas/d-05-archivos.png)
+
 | Entidad | Campos clave |
 |---|---|
 | `file_content` | `sha256` único, `size`, `mime_type`, `av_status`, `created_at` |
@@ -76,6 +86,8 @@ Fuente de verdad: el esquema de Prisma en `prisma/schema.prisma` (núcleo) y `mo
 | `file_draft` | Área temporal por usuario, con caducidad |
 
 ### Calificaciones
+
+![D-06 — Libro de calificaciones.](../assets/diagramas/d-06-calificaciones.png)
 
 | Entidad | Campos clave |
 |---|---|
@@ -96,6 +108,8 @@ Fuente de verdad: el esquema de Prisma en `prisma/schema.prisma` (núcleo) y `mo
 > Las restricciones de acceso **no** tienen tabla propia: viven como árbol `jsonb` en `course_module.availability` y `course_section.availability`, validado por esquema. Es un dato de configuración, no una entidad consultable.
 
 ### Plataforma
+
+![D-07 — Tablas de plataforma: módulos, ajustes, eventos, tareas y avisos.](../assets/diagramas/d-07-plataforma.png)
 
 | Entidad | Campos clave |
 |---|---|

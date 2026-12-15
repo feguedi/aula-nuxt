@@ -1,5 +1,7 @@
 # MVP — primer entregable ejecutable
 
+![R-03 — Qué entra en el MVP y qué espera.](../assets/diagramas/r-03-alcance-por-oleadas.png)
+
 **Definición de éxito:** un docente puede crear un curso, estructurarlo, publicar material, abrir una tarea, un foro y un cuestionario, matricular estudiantes y calificarlos; un estudiante puede entrar con su cuenta institucional, consumir el curso, entregar y ver sus calificaciones; un administrador puede gobernar personas, roles y módulos. Todo con cuenta de Google, sobre PostgreSQL, en un despliegue propio.
 
 ## Dentro del MVP

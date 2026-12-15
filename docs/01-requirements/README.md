@@ -13,6 +13,8 @@
 
 ## Numeración
 
+![R-01 — Mapa de requisitos por área y rango de numeración.](../assets/diagramas/r-01-mapa-de-requisitos.png)
+
 | Rango | Área | Archivo |
 |---|---|---|
 | REQ-001 … 009 | Usuarios, acceso y sesión | [req/usuarios-y-acceso.md](req/usuarios-y-acceso.md) |

@@ -18,8 +18,11 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versionado
 - Requisitos REQ-200 a REQ-279 derivados de esas fichas, con criterios de aceptación verificables, y sus filas en la matriz de trazabilidad.
 - ADR-0013: el estado de una pregunta en un intento se deriva de pasos inmutables, con la justificación de por qué los pares nombre/valor son admisibles ahí y no en el resto del esquema.
 - Tarea T-088 para la importación de preguntas en Moodle XML y GIFT.
+- Treinta y un diagramas de la documentación, dibujados en Figma y exportados a PNG en `docs/assets/diagramas/`: arquitectura C4 y capas de interfaz, nueve diagramas entidad-relación, actores y jerarquía de contextos, casos de uso del MVP y de cada actividad, mapa de requisitos y cadena de trazabilidad, flujo de acceso y diagramas de estados, topología de despliegue y plan por fases.
+- Catálogo de diagramas en `docs/assets/diagramas/README.md`, con el enlace al archivo de Figma y el procedimiento para actualizar o añadir uno.
 
 ### Cambiado
+- Dieciocho documentos incorporan su diagrama correspondiente; los esquemas en arte ASCII se conservan como respaldo legible sin imágenes.
 - ADR-0002 pasa de Propuesto a **Aceptado**: estrategia híbrida de design system.
 - `AGENTS.md` reescrito con las reglas, las decisiones tomadas y las preguntas abiertas que pueden bloquear.
 - Plan por fases reorganizado en nueve fases, con permisos y sistema de módulos antes que cualquier funcionalidad visible.

@@ -21,6 +21,8 @@ Evaluación automatizada. El docente arma un cuestionario con preguntas del banc
 
 ## 3. Casos de uso
 
+![U-04 — Casos de uso de Cuestionario y banco de preguntas.](../../assets/diagramas/u-04-casos-de-uso-cuestionario.png)
+
 | ID | Caso de uso | Actor | REQ |
 |---|---|---|---|
 | CU-01 | Crear un cuestionario con sus fechas y reglas | Docente | REQ-270 |
@@ -37,6 +39,8 @@ Evaluación automatizada. El docente arma un cuestionario con preguntas del banc
 | CU-12 | Recalificar tras corregir una pregunta | Docente | REQ-257 |
 
 ## 4. Entidades y campos
+
+![F-03 — Estados de un intento de cuestionario.](../../assets/diagramas/f-03-estados-de-intento.png)
 
 ### `mod_quiz_instance`
 

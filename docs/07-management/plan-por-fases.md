@@ -1,5 +1,7 @@
 # Plan por fases
 
+![O-03 — Las nueve fases y lo que apoya cada una.](../assets/diagramas/o-03-plan-por-fases.png)
+
 Orden de trabajo. Cada fase termina con algo comprobable; no se avanza con la anterior a medias.
 
 | Fase | Objetivo | Entregable comprobable | Tareas |

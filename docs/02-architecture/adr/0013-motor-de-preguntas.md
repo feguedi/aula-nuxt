@@ -1,5 +1,7 @@
 # ADR-0013 — Motor de preguntas: intentos como registro de pasos
 
+![F-04 — El modelo de pasos en el tiempo.](../../assets/diagramas/f-04-pasos-motor-preguntas.png)
+
 - **Estado:** Aceptado
 - **Fecha:** 2026-12-14
 

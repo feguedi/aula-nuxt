@@ -1,5 +1,7 @@
 # Las tres capas de interfaz
 
+![A-05 — Las tres capas de interfaz y la dirección única de la dependencia.](../assets/diagramas/a-05-capas-design-system.png)
+
 Implementa [ADR-0002](adr/0002-estrategia-design-system.md).
 
 ## Capa 1 — `@aula/tokens`

@@ -1,5 +1,7 @@
 # ADR-0005 — Google OAuth como único método de autenticación
 
+![F-01 — Entrar al sistema: Google, dominio institucional, invitación y SRH.](../../assets/diagramas/f-01-autenticacion.png)
+
 - **Estado:** Aceptado
 - **Fecha:** 2026-12-14
 

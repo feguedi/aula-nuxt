@@ -80,6 +80,8 @@ El manifiesto es **declarativo a propósito**: el núcleo necesita saber qué ap
 
 ## Ciclo de vida
 
+![A-06 — Ciclo de vida de un módulo: desactivar no borra datos.](../assets/diagramas/a-06-ciclo-vida-modulo.png)
+
 | Operación | Qué pasa |
 |---|---|
 | **Descubrimiento** | Al arrancar, se leen los manifiestos presentes y se comparan con la tabla `plugin` |

@@ -2,6 +2,8 @@
 
 ## Visión
 
+![U-01 — Casos de uso del MVP por actor.](../assets/diagramas/u-01-casos-de-uso-mvp.png)
+
 aula-nuxt es el entorno virtual de aprendizaje de la institución. Debe permitir que el profesorado publique contenido, proponga actividades evaluables y califique; que el alumnado consuma ese contenido, entregue y consulte su progreso; y que la administración gobierne el sitio, las personas y los permisos.
 
 Se mide contra Moodle: si una tarea docente habitual se podía hacer en Moodle y aquí no, es una carencia, no una simplificación — salvo que esté explícitamente descartada en el [inventario](inventario-moodle.md).
@@ -9,6 +11,8 @@ Se mide contra Moodle: si una tarea docente habitual se podía hacer en Moodle y
 **Lo que lo diferencia:** identidad única de Google, datos de persona provenientes de SRH, interfaz coherente con el sistema de diseño institucional, tipado estricto de punta a punta, y un sistema de módulos que se activan y desactivan sin tocar código.
 
 ## Actores
+
+![P-01 — Actores y ámbito de cada uno.](../assets/diagramas/p-01-actores-y-ambito.png)
 
 | Actor | Descripción | Alcance típico |
 |---|---|---|

@@ -3,6 +3,9 @@
 Referencia: `public/lib/accesslib.php` y los `db/access.php` de cada plugin (764 capacidades en el original). Decisión: [ADR-0008](../../02-architecture/adr/0008-modelo-permisos.md).
 
 ## REQ-010 — Jerarquía de contextos
+
+![P-02 — Jerarquía de contextos y herencia hacia abajo.](../../assets/diagramas/p-02-jerarquia-de-contextos.png)
+
 - **Prioridad:** MVP
 - Contextos: `system` → `category` (anidable) → `course` → `module`; además `user` y, cuando existan bloques, `block`. Cada contexto conoce su ruta ancestral.
 - **Criterios de aceptación:**
@@ -18,6 +21,9 @@ Referencia: `public/lib/accesslib.php` y los `db/access.php` de cada plugin (764
   - [ ] Dado un módulo que se desinstala, entonces sus capacidades y las anulaciones asociadas desaparecen.
 
 ## REQ-012 — Valores de permiso
+
+![P-03 — Resolución de `can(usuario, capacidad, contexto)`.](../../assets/diagramas/p-03-resolucion-de-permisos.png)
+
 - **Prioridad:** MVP
 - Cuatro valores: **no definido**, **permitir**, **impedir**, **prohibir**. Se resuelven recorriendo la jerarquía de contextos de arriba abajo; `prohibir` no se puede revertir en un contexto inferior.
 - **Criterios de aceptación:**
