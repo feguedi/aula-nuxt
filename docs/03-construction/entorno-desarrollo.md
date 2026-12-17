@@ -108,6 +108,23 @@ pasa por Nuxt —`core/`, `worker/`, `scripts/`, `tests/`— necesita el suyo,
   desajuste entre Nuxt 4.7 y `vue-router` 4.6, que retiró ese subcamino. Es
   ruido: no afecta al resultado de la comprobación.
 
+## Pruebas y base de datos
+
+`pnpm test` ejecuta los dos conjuntos, y el de API va contra **PostgreSQL de
+verdad**: hay que tener `docker compose up -d db` antes, y haber aplicado las
+migraciones. Por lo mismo, `pnpm verify` —que incluye `pnpm test`— necesita
+Docker levantado.
+
+| Comando | Necesita Docker |
+|---|---|
+| `pnpm test:unit` | no |
+| `pnpm test:api` | sí (`db`) |
+| `pnpm test:e2e` | sí (`db`), y levanta el servidor de desarrollo por su cuenta |
+| `pnpm verify` | sí |
+
+Es deliberado: simular Prisma probaría el simulacro, no el sistema. Quien
+quiera la comprobación rápida sin Docker tiene `pnpm test:unit`.
+
 ## Sondas
 
 | Ruta | Qué contesta |
