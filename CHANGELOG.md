@@ -2,6 +2,24 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versionado semántico.
 
+## [0.4.0] — 2026-12-17
+
+### Añadido
+- ADR-0014: la verificación es local; no hay CI alojado.
+- ADR-0015: servicios auxiliares en contenedor (antivirus, almacén de objetos, conversión de documentos).
+- `docs/08-connections/integraciones.md`: el reparto entre SRH y Academic.
+- Preguntas abiertas P-10, P-11; cerradas P-08, P-12 y P-13.
+
+### Cambiado
+- ADR-0010 enmendado: SRH cubre solo personal; el alumnado viene de Academic. Dos adaptadores tras un mismo puerto.
+- ADR-0012 enmendado: un solo idioma, español de México. El catálogo de cadenas se mantiene.
+- D-03, D-04, D-09, D-10 y D-11 pasan a resueltas; D-05 se amplía; D-08 se acota tras verificar el proyecto de referencia.
+- T-012, T-016, T-017, T-022, T-030, T-033, T-081 y T-092 reescriben sus criterios sobre estas decisiones.
+- `docs/05-operations/ci-cd.md` se reescribe como «Verificación y entrega».
+
+### Eliminado
+- `.github/workflows/ci.yml`. Nunca se ejecutó en un *runner*; la verificación pasa a ser `pnpm verify` en local.
+
 ## [0.3.0] — 2026-12-17
 
 ### Añadido

@@ -32,7 +32,9 @@
 | [0007](adr/0007-typescript-estricto.md) | TypeScript estricto de punta a punta | Aceptado |
 | [0008](adr/0008-modelo-permisos.md) | Contextos, roles y capacidades | Aceptado |
 | [0009](adr/0009-almacenamiento-archivos.md) | Archivos direccionados por contenido | Aceptado |
-| [0010](adr/0010-integracion-srh.md) | Alta de usuarios desde SRH | Aceptado |
+| [0010](adr/0010-integracion-srh.md) | Alta de usuarios desde SRH (enmendado: dos adaptadores, SRH y Academic) | Aceptado |
 | [0011](adr/0011-sesiones-cache-colas.md) | Redis para sesiones, caché y colas | Aceptado |
-| [0012](adr/0012-internacionalizacion.md) | Internacionalización | Aceptado |
+| [0012](adr/0012-internacionalizacion.md) | Internacionalización (enmendado: solo `es-MX`) | Aceptado |
 | [0013](adr/0013-motor-de-preguntas.md) | Motor de preguntas: intentos como registro de pasos | Aceptado |
+| [0014](adr/0014-verificacion-local-sin-ci-alojado.md) | La verificación es local; no hay CI alojado | Aceptado |
+| [0015](adr/0015-servicios-auxiliares.md) | Servicios auxiliares en contenedor (antivirus, archivos, conversión) | Aceptado |

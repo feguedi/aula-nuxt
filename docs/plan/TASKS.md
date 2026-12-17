@@ -66,12 +66,15 @@ Estados: `todo` · `doing` · `done` · `blocked`. Plantilla en [`_template-tare
   - [x] `/healthz` y `/readyz` responden.
 - **REQ:** REQ-907
 
-### T-012 — CI y recorrido vertical desechable
+### T-012 — Puerta de verificación y recorrido vertical desechable
 - **Estado:** done · **Fase:** 1 · **Depende de:** T-011 · **Versión:** v0.3.0
-- Flujo de CI con los trabajos bloqueantes; y una pantalla mínima que lee de Postgres y comprueba un permiso de mentira, para validar que el stack encaja. **Se borra al terminar la fase 2.**
+- La puerta de calidad `pnpm verify` con todos sus pasos; y una pantalla mínima que lee de Postgres y comprueba un permiso de mentira, para validar que el stack encaja. **Se borra al terminar la fase 2.**
 - **Criterios:**
-  - [x] CI en verde sobre `main`.
+  - [x] `pnpm verify` en verde: lint, typecheck, 26 pruebas y compilación.
   - [x] Las pruebas de API corren contra Postgres y Redis efímeros.
+  - [x] `pnpm test:e2e` en verde, axe incluido.
+
+> **Corrección 2026-12-17 ([ADR-0014](../02-architecture/adr/0014-verificacion-local-sin-ci-alojado.md)):** esta tarea se cerró con un flujo de GitHub Actions de siete trabajos que **nunca se ejecutó en un *runner***, solo en local. La dirección del proyecto decide que no haya CI alojado: el flujo se eliminó y el criterio se reescribió sobre lo que de verdad se verificó. Ver la ficha [v0.4.0](../logs/v0.4.0.md).
 
 > **Qué hay que borrar al cerrar la fase 2:** el modelo `SmokeNote` y su migración, `server/utils/fake-access.ts`, `server/repositories/smoke.repository.ts`, `server/services/smoke.service.ts`, `server/api/smoke/`, `app/pages/smoke.vue`, `tests/api/smoke.test.ts` y `tests/e2e/smoke.spec.ts`.
 - **REQ:** REQ-902
@@ -117,17 +120,22 @@ Estados: `todo` · `doing` · `done` · `blocked`. Plantilla en [`_template-tare
   - [ ] La descarga comprueba capacidad sobre el contexto del archivo.
   - [ ] Archivo infectado → bloqueado, notificado, registrado.
   - [ ] Los borradores caducados se limpian con una tarea programada.
-- **REQ:** REQ-040 … REQ-044 · **ADR:** 0009
+  - [ ] El análisis antivirus habla con `clamd` por socket desde un **worker**, nunca desde la petición web (D-09).
+  - [ ] Antivirus sin responder → la subida se **rechaza**; nunca se acepta sin analizar.
+  - [ ] El hash se calcula en flujo, con el límite de tamaño aplicado durante la lectura (D-05).
+- **REQ:** REQ-040 … REQ-044 · **ADR:** 0009, 0015 · **Diferencias:** D-05, D-09
 
 ### T-017 — Sistema de módulos
 - **Estado:** todo · **Fase:** 2 · **Depende de:** T-014, T-015
-- Manifiesto, descubrimiento, migraciones por módulo, activar y desactivar en caliente, aislamiento verificado por lint.
+- Manifiesto, descubrimiento, migraciones por módulo, habilitar y deshabilitar en caliente, aislamiento verificado por lint.
+- **Dos verbos, no uno** (D-04): **instalar** un módulo es que su código viaje en la imagen, y eso lo hace una versión nueva; **habilitar** es que sus rutas respondan en esta instancia, y eso lo hace administración sin reiniciar.
 - **Criterios:**
-  - [ ] Un módulo de ejemplo se instala, activa, desactiva y desinstala desde administración.
-  - [ ] Desactivado: sus rutas dan 404, sus tareas no se planifican, sus datos se conservan.
+  - [ ] Un módulo de ejemplo presente en la imagen se habilita y se deshabilita desde administración, sin reiniciar.
+  - [ ] Deshabilitado: sus rutas dan 404, sus tareas no se planifican, sus datos **se conservan**.
+  - [ ] Habilitarlo de nuevo recupera sus datos intactos.
   - [ ] El núcleo no importa de ningún módulo (lint).
   - [ ] Un módulo no importa de otro módulo (lint).
-- **REQ:** REQ-086 … REQ-089 · **ADR:** 0006
+- **REQ:** REQ-086 … REQ-089 · **ADR:** 0006 · **Diferencias:** D-04
 
 ---
 
@@ -152,11 +160,16 @@ Estados: `todo` · `doing` · `done` · `blocked`. Plantilla en [`_template-tare
   - [ ] El externo ya dado de alta entra sin invitación nueva.
 - **REQ:** REQ-008 · **Prueba:** E-02
 
-### T-022 — Integración con SRH
+### T-022 — Integración con los sistemas de personas (SRH y Academic)
 - **Estado:** todo · **Fase:** 3 · **Depende de:** T-020
+- Un puerto `DirectorioDePersonas` con **dos adaptadores**: **SRH** para personal docente y administrativo, **Academic** para el estatus del alumnado. Ver [integraciones.md](../08-connections/integraciones.md).
 - Adaptador aislado, tiempos de espera, reintentos, cortocircuito, tarea de resincronización.
+- **Bloqueo parcial:** el adaptador de Academic espera a **P-09** (credenciales y entorno de pruebas). Hasta entonces se declara el puerto y se deja sin implementar; SRH no espera a nada.
 - **Criterios:**
-  - [ ] Alta institucional rellena los datos desde SRH.
+  - [ ] Alta de personal rellena los datos desde SRH.
+  - [ ] El servicio que pide una persona no sabe de qué adaptador viene.
+  - [ ] Lo que SRH o Academic devuelvan se valida con esquema en el límite.
+  - [ ] Ningún dato de estos sistemas concede capacidades: el rol se asigna en aula-nuxt.
   - [ ] SRH caído → no se crea cuenta a medias; se deniega con mensaje claro y se registra.
   - [ ] El token no aparece en registros ni en errores.
   - [ ] Los campos propiedad de SRH son de solo lectura en el perfil.
@@ -176,7 +189,8 @@ Estados: `todo` · `doing` · `done` · `blocked`. Plantilla en [`_template-tare
 - **Criterios:**
   - [ ] Tokens exportados como variables CSS, documentados con ejemplos.
   - [ ] Cambiar de tema solo reasigna semánticos.
-  - [ ] Todos los pares de color del tema cumplen el contraste de REQ-900.
+  - [ ] Todos los pares de color del tema cumplen el contraste de REQ-900 (4.5:1 en texto, 3:1 en texto grande y en controles), **verificado par por par con una prueba automática**, no a ojo.
+  - [ ] Cada par que no llegue al contraste queda anotado con la variante que sí llega, en lugar de retocar la paleta institucional.
 - **ADR:** 0002 · **Riesgo:** R-014
 
 #### Paleta de colores institucionales
@@ -253,8 +267,12 @@ Estados: `todo` · `doing` · `done` · `blocked`. Plantilla en [`_template-tare
 ### T-033 — Componentes base
 - **Estado:** todo · **Fase:** 4 · **Depende de:** T-031, T-032
 - Botón, enlace, campos, selección, casilla, interruptor, etiqueta, notificación, migas, pestañas, acordeón, modal, menú, paginación, tarjeta, lista, progreso, esqueleto.
-- **Criterios:** [ ] Cada uno con ficha, prueba visual, prueba de teclado y prueba de axe sin violaciones.
-- **REQ:** REQ-900
+- **Criterios:**
+  - [ ] Cada uno con ficha, prueba visual, prueba de teclado y prueba de axe sin violaciones.
+  - [ ] Todo componente que acepta interacción declara su **estado de carga**, y es el mismo componente en variante esqueleto, no una caja gris aparte (D-11).
+  - [ ] Ningún control que modifique estado se pinta habilitado antes de poder responder.
+  - [ ] Retraso mínimo antes de mostrar el esqueleto, para que no parpadee en cargas rápidas.
+- **REQ:** REQ-900 · **Diferencias:** D-11
 
 ### T-034 — Envoltorios de Carbon
 - **Estado:** todo · **Fase:** 4 · **Depende de:** T-033
@@ -306,8 +324,16 @@ Cada una sigue el [proceso de documentación](../01-requirements/proceso-documen
 - **Criterios:** [ ] Los tres se crean, se editan y se borran · [ ] La URL rechaza esquemas no permitidos y direcciones de red privada · [ ] El archivo se sirve con comprobación de permisos y admite peticiones por rango.
 
 ### T-081 — Editor enriquecido y sanitización
-- **Estado:** todo · **Depende de:** T-033 · **REQ:** REQ-104
-- **Criterios:** [ ] El HTML se sanitiza en servidor al guardar y al renderizar · [ ] Las imágenes incrustadas van al área de archivo correcta · [ ] Accesible por teclado.
+- **Estado:** todo · **Depende de:** T-033 · **REQ:** REQ-104 · **Diferencias:** D-08
+- El sanitizador de HTML **se construye en este proyecto**: no hay equivalente maduro de HTMLPurifier en Node. Se toma la forma (analizar y volver a serializar, lista de permitidos) sobre un analizador de HTML5 maduro; la política es código propio. Ver D-08 antes de empezar: el proyecto de referencia que se propuso **no** es un port de HTMLPurifier y mezcla licencias.
+- **Estimar de nuevo al llegar.** Si la política resulta tan extensa como la de Moodle, esto son semanas.
+- **Criterios:**
+  - [ ] El HTML se sanitiza en servidor **al guardar y al renderizar**, las dos veces.
+  - [ ] Lista de permitidos, nunca de prohibidos: lo no descrito se cae.
+  - [ ] Corpus de ataques conocidos como prueba de tabla, que crece con cada hallazgo.
+  - [ ] Ninguna dependencia con licencia MPL o GPL en el código del producto.
+  - [ ] Las imágenes incrustadas van al área de archivo correcta.
+  - [ ] Accesible por teclado.
 
 ### T-082 — Tarea: entregas
 - **Estado:** todo · **Depende de:** T-080, T-016 · **Ficha:** [mod-assign](../01-requirements/req/mod-assign.md) · **REQ:** REQ-210 … REQ-214 · **Prueba:** E-04
@@ -350,7 +376,9 @@ Cada una sigue el [proceso de documentación](../01-requirements/proceso-documen
 
 ### T-090 — Inventario de datos personales · **REQ:** REQ-904, REQ-099
 ### T-091 — Administración del sitio · **REQ:** REQ-090, REQ-092
-### T-092 — Internacionalización completa · **REQ:** REQ-905 · **ADR:** 0012
+### T-092 — Catálogo de cadenas completo · **REQ:** REQ-905 · **ADR:** 0012 · **Diferencias:** D-07
+- **Un solo idioma: español de México** (`es-MX`), con el latinoamericano como referencia. No hay traducción prevista (P-12).
+- **Criterios:** [ ] Ninguna cadena de interfaz incrustada en el código · [ ] El lint avisa de claves huérfanas y de claves sin usar · [ ] Fechas en UTC, mostradas en la zona de la persona.
 ### T-093 — Auditoría de accesibilidad de las pantallas del MVP · **REQ:** REQ-900 · **Riesgo:** R-015
 ### T-094 — Revisión de seguridad contra el modelo de amenazas · **REQ:** REQ-903
 - **Criterios:** [ ] Cada amenaza del modelo tiene su control verificado · [ ] Prueba que recorre el registro de rutas y falla si alguna no declara capacidad.

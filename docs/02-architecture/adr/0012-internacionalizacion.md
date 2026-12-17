@@ -3,6 +3,9 @@
 - **Estado:** Aceptado
 - **Fecha:** 2026-12-14
 
+
+> **Enmienda 2026-12-17.** Se retira el inglés. El producto se escribe en **español de México** (`es-MX`), con el latinoamericano como registro de referencia, y no hay plan de traducirlo. Todo lo demás de este ADR se mantiene: el catálogo de cadenas por componente, las claves con espacio de nombres y `Intl` siguen igual, porque sacar las cadenas del código se justifica por sí solo —se revisan y se corrigen sin tocar lógica— y deja la puerta abierta. Lo que se simplifica es que hay **un** catálogo. Ver [D-07](../diferencias-php-node.md).
+
 ## Decisión
 
 - Idiomas desde el primer día: **español (México)** por defecto e **inglés**.

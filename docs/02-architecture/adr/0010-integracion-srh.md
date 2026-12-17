@@ -3,6 +3,9 @@
 - **Estado:** Aceptado
 - **Fecha:** 2026-12-14
 
+
+> **Enmienda 2026-12-17.** Este ADR se escribió suponiendo que SRH era el sistema de personas de toda la universidad. No lo es: SRH es Recursos Humanos y cubre **solo personal docente y administrativo**. El alumnado se consulta en **Academic**. El puerto y las reglas de este ADR siguen siendo válidos; lo que cambia es que detrás de ese puerto hay **dos** adaptadores, no uno. El reparto está en [08-connections/integraciones.md](../../08-connections/integraciones.md).
+
 ## Contexto
 
 Google aporta la identidad (quién eres), pero no los datos institucionales: matrícula, unidad, programa, tipo de vínculo. Esos datos viven en **SRH**, y el propietario fija que el alta de usuarios tome de ahí su información.

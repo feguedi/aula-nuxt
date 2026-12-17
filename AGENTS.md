@@ -27,7 +27,7 @@ LMS propio, equivalente funcional de Moodle, construido con Nuxt + TypeScript, P
 | `docs/02-architecture/` | Arquitectura y diseño | Vistas C4, modelo de datos, sistema de plugins, API, diferencias PHP/Node, ADRs |
 | `docs/03-construction/` | Construcción | Estructura, convenciones, flujo de trabajo, entorno |
 | `docs/04-testing/` | Pruebas | Estrategia y matriz de trazabilidad |
-| `docs/05-operations/` | Operaciones | Despliegue, entornos, CI/CD, observabilidad, runbooks |
+| `docs/05-operations/` | Operaciones | Despliegue, entornos, verificación y entrega, observabilidad, runbooks |
 | `docs/06-config/` | Gestión de configuración | Versionado y changelog |
 | `docs/07-management/` | Gestión, calidad, seguridad, economía | Plan, DoD, riesgos, modelo de amenazas, métricas, estimación |
 | `docs/plan/` | Gestión | `TASKS.md` y plantilla |
@@ -81,7 +81,7 @@ Sigue el procedimiento de [`docs/01-requirements/proceso-documentar-actividad.md
 | `pnpm test` | Unitarias y de API (Vitest) |
 | `pnpm test:e2e` | Playwright |
 | `pnpm test:a11y` | axe sobre las pantallas clave |
-| `pnpm verify` | Todo lo que exige CI |
+| `pnpm verify` | La puerta de calidad: lint + typecheck + pruebas + build. No hay CI alojado ([ADR-0014](docs/02-architecture/adr/0014-verificacion-local-sin-ci-alojado.md)) |
 | `pnpm db:migrate` / `db:seed` / `db:studio` | Base de datos |
 | `pnpm ui:dev` | Catálogo de componentes (lo crea T-031) |
 | `pnpm gen:module <tipo>-<nombre>` | Esqueleto de módulo (lo crea T-017) |

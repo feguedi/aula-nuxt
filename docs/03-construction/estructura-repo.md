@@ -20,8 +20,7 @@ aula-nuxt/
 ├── docs/                     esta documentación
 ├── scripts/                  utilidades de desarrollo y operación
 ├── compose.yaml              infraestructura local (db, cache, av)
-├── docker/                   Dockerfile de la aplicación
-└── .github/workflows/        CI
+└── docker/                   Dockerfile de la aplicación
 ```
 
 ## Dónde va qué

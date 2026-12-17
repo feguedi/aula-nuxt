@@ -5,7 +5,8 @@ Una tarea está `done` cuando **todo** esto se cumple. No hay “done salvo las 
 ## Siempre
 
 - [ ] Cumple todos los criterios de aceptación de su REQ, uno por uno.
-- [ ] `pnpm verify` pasa en local y en CI: lint, typecheck, pruebas, compilación.
+- [ ] `pnpm verify` pasa en local: lint, typecheck, pruebas, compilación. No hay CI alojado ([ADR-0014](../02-architecture/adr/0014-verificacion-local-sin-ci-alojado.md)).
+- [ ] Si la tarea toca interfaz, `pnpm test:e2e` y `pnpm test:a11y` ejecutados, y su resultado anotado en la ficha de versión.
 - [ ] La rama está integrada en `main` y `main` sigue en verde.
 - [ ] `docs/plan/TASKS.md`: estado a `done`.
 - [ ] `docs/04-testing/traceability.md`: fila con la prueba que lo verifica.

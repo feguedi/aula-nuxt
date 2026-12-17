@@ -38,20 +38,24 @@ No es un port de Moodle. Es una reimplementación: se toman sus **requisitos, su
 ## Punto de partida
 
 - Existen proyectos previos en Vue/Nuxt con Carbon y un design system institucional de Universidad Mondragón México (mismos tokens de espaciado/radio/sombra que Carbon, colores propios). **Decisión: no se migran.** Se construye el paquete de tokens de cero tomando Carbon como base y la paleta institucional como capa de marca.
-- Falta que el propietario entregue la paleta institucional exacta (ver preguntas abiertas).
+- La paleta institucional está entregada y extendida a diez variantes por color (ver P-01).
 
 ## Preguntas abiertas
 
 | # | Pregunta | Bloquea | Estado |
 |---|---|---|---|
-| P-01 | Valores exactos de la paleta institucional UMx (hex, modo claro y oscuro) | T-030 (paquete de tokens) | **Cerrada 2026-12-17** — paleta entregada en [TASKS.md § T-030](plan/TASKS.md): naranja #FF6E00/#E9511D, azul #006EBF/#004A87, gris #F6F6F6 |
-| P-02 | Contrato real del sistema SRH: endpoints, forma de la respuesta, campos disponibles, caducidad del token | T-022 (integración SRH) | **Cerrada 2026-12-17** — contrato en [08-connections/srh/API.md](08-connections/srh/API.md). Ver P-08: SRH solo cubre empleados |
+| P-01 | Valores exactos de la paleta institucional UMx (hex, modo claro y oscuro) | T-030 (paquete de tokens) | **Cerrada 2026-12-17** — paleta en [TASKS.md § T-030](plan/TASKS.md), extendida a diez variantes por color: naranja #FF6E00 (claro) / #E9511D (oscuro), azul #006EBF (claro) / #004A87 (oscuro), gris #F6F6F6. Queda por calcular el contraste par por par, que es trabajo de T-030 |
+| P-02 | Contrato real del sistema SRH: endpoints, forma de la respuesta, campos disponibles, caducidad del token | T-022 (integración SRH) | **Cerrada 2026-12-17** — contrato en [08-connections/srh/API.md](08-connections/srh/API.md). Ver P-08 para el reparto con Academic |
 | P-03 | Dominio o dominios institucionales a permitir en el login | T-020 | **Cerrada 2026-12-17** — único dominio institucional `mondragonmexico.edu.mx`; los externos entran por invitación de un solo uso (T-021) |
 | P-04 | ¿Hay que importar cursos existentes desde un Moodle en producción (`.mbz`)? | Fase 8 | Abierta |
 | P-05 | ¿Se requerirá actuar como proveedor y/o consumidor LTI frente a herramientas externas? | Fase 8 | Abierta |
 | P-06 | Política de retención y borrado de datos personales (requisito legal aplicable) | T-090 (privacidad) | Abierta |
 | P-07 | Volumen esperado: usuarios activos concurrentes, cursos, GB de archivos | Dimensionamiento en [despliegue.md](05-operations/despliegue.md) | Abierta |
-| P-08 | **SRH solo expone empleados.** Los alumnos, inscripciones, grupos, periodos y planes de estudio viven en **Academic** ([08-connections/academic](08-connections/academic/README.md)), que es una segunda integración no contemplada en ADR-0010. ¿Academic es la fuente de verdad para matriculación, o se matricula a mano en aula-nuxt? | T-022, T-041, T-050, T-051 | Abierta — se construye el adaptador SRH según su contrato y se deja Academic tras el mismo puerto, sin implementar, hasta decidirlo |
-| P-09 | Academic requiere credenciales y entorno de pruebas (la documentación apunta a `academic-devs.readme.io`, sin clave ni URL base). ¿Hay sandbox? | T-022 | Abierta |
+| P-08 | ¿De dónde salen las personas? | T-022, T-023 | **Cerrada 2026-12-17** — **SRH** es el sistema de Recursos Humanos de Universidad Mondragón México y cubre **solo personal docente y administrativo**. **Academic** es la plataforma donde alumnado, familias y profesorado ven clases, materias, calificaciones y pagos, y es donde hay que consultar **el estatus del alumnado**. Son dos integraciones distintas: ver [integraciones.md](08-connections/integraciones.md) |
+| P-09 | Academic requiere credenciales y entorno de pruebas (la documentación apunta a `academic-devs.readme.io`, sin clave ni URL base). ¿Hay sandbox? | T-022 | **Abierta** — bloquea el adaptador de Academic, no el de SRH |
+| P-10 | Academic es la fuente del **estatus** del alumnado, pero ¿de dónde sale la **matriculación en un curso de aula-nuxt**? Tres respuestas posibles y muy distintas: (a) se sincroniza desde los grupos académicos de Academic, (b) se matricula a mano en aula-nuxt y Academic solo sirve para comprobar que la persona sigue activa, (c) las dos, según el curso | T-041, T-050, T-051 | **Abierta** — hasta decidirlo, T-022 construye el adaptador de SRH según su contrato y deja Academic tras el mismo puerto, declarado y sin implementar |
+| P-11 | ¿Qué pasa en aula-nuxt cuando Academic dice que alguien dejó de estar activo: se le retira el acceso, se le deja en solo lectura, o no se hace nada automático? | T-050 | **Abierta** — se asume «no se hace nada automático» hasta tener respuesta, porque es la opción que no destruye el trabajo de nadie |
+| P-12 | ¿Se traduce la interfaz a otros idiomas en algún horizonte conocido? | T-092 | **Cerrada 2026-12-17** — no. El producto es **español de México** (`es-MX`), con el latinoamericano como referencia. El catálogo de cadenas se mantiene de todas formas: ver [D-07](02-architecture/diferencias-php-node.md) |
+| P-13 | ¿La integración continua se ejecuta en GitHub? | T-012 | **Cerrada 2026-12-17** — **no**. La verificación es local con `pnpm verify` y se registra en la ficha de versión: [ADR-0014](02-architecture/adr/0014-verificacion-local-sin-ci-alojado.md) |
 
 > Regla: si durante el desarrollo aparece información que falta, **no se inventa**: se añade aquí como pregunta abierta y se continúa con una suposición explícita y registrada.
