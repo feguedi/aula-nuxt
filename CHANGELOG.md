@@ -2,6 +2,21 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versionado semántico.
 
+## [0.1.0] — 2026-12-17
+
+### Añadido
+- Esqueleto del monorepo (T-010): pnpm workspaces, Nuxt 4 sobre Nitro, TypeScript estricto, ESLint, Stylelint, Prettier, Vitest, Playwright y Prisma, con `pnpm verify` en verde.
+- Paquetes `@aula/core`, `@aula/tokens`, `@aula/ui` y `@aula/config`, y tipos nominales para los identificadores.
+- Contratos de los sistemas externos en `docs/08-connections/`: SRH y Academic.
+- Bitácora de versiones en `docs/logs/`, y el registro de diferencias entre PHP y Node en `docs/02-architecture/diferencias-php-node.md`.
+
+### Cambiado
+- P-01, P-02 y P-03 cerradas; T-022 y T-030 dejan de estar bloqueadas.
+- `AGENTS.md` y `entorno-desarrollo.md` documentan los comandos reales.
+
+### Observado
+- SRH solo expone empleados: los alumnos están en Academic. Abiertas P-08 y P-09.
+
 ## [Sin publicar]
 
 ### Añadido

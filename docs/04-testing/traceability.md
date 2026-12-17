@@ -28,6 +28,7 @@
 | REQ-900 Accesibilidad | — | T-033 | axe | pendiente |
 | REQ-901 Rendimiento | ADR-0003 | T-095 | k6 | pendiente |
 | REQ-903 Seguridad | — | T-094 | — | pendiente |
+| REQ-906 TypeScript estricto y esqueleto | ADR-0007 | T-010 | `pnpm verify` + `core/src/brand.test.ts` | **cumplido** |
 | REQ-906 Regla de capas | ADR-0002 | T-032 | lint | pendiente |
 
 ## Actividades del MVP

@@ -9,7 +9,7 @@ Estados: `todo` · `doing` · `done` · `blocked`. Plantilla en [`_template-tare
 | Fase | Tareas | Estado |
 |---|---|---|
 | 0 — Documentación | T-001 … T-003 | `done` |
-| 1 — Esqueleto técnico | T-010 … T-012 | `todo` |
+| 1 — Esqueleto técnico | T-010 … T-012 | `doing` |
 | 2 — Núcleo | T-013 … T-017 | `todo` |
 | 3 — Acceso | T-020 … T-023 | `todo` |
 | 4 — Design system | T-030 … T-034 | `todo` |
@@ -48,13 +48,13 @@ Estados: `todo` · `doing` · `done` · `blocked`. Plantilla en [`_template-tare
 ## Fase 1 — Esqueleto técnico
 
 ### T-010 — Scaffold del monorepo
-- **Estado:** todo · **Fase:** 1 · **Depende de:** —
+- **Estado:** done · **Fase:** 1 · **Depende de:** — · **Versión:** v0.1.0
 - pnpm workspaces, Nuxt 4, TypeScript estricto, ESLint, Stylelint, Prettier, Vitest, Playwright, Prisma.
 - **Criterios:**
-  - [ ] `pnpm dev`, `build`, `lint`, `typecheck`, `test`, `verify` funcionan.
-  - [ ] `tsconfig` con `strict`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`.
-  - [ ] Estructura igual a [estructura-repo.md](../03-construction/estructura-repo.md).
-  - [ ] Comandos documentados en `AGENTS.md` y en `entorno-desarrollo.md`.
+  - [x] `pnpm dev`, `build`, `lint`, `typecheck`, `test`, `verify` funcionan.
+  - [x] `tsconfig` con `strict`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`.
+  - [x] Estructura igual a [estructura-repo.md](../03-construction/estructura-repo.md).
+  - [x] Comandos documentados en `AGENTS.md` y en `entorno-desarrollo.md`.
 - **REQ:** REQ-906 · **ADR:** 0007
 
 ### T-011 — Infraestructura local y validación de entorno

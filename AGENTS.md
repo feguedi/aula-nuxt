@@ -35,7 +35,7 @@ LMS propio, equivalente funcional de Moodle, construido con Nuxt + TypeScript, P
 | `docs/08-connections/` | Requisitos | Contratos de los sistemas externos: SRH y Academic |
 | `docs/assets/diagramas/` | — | Todos los diagramas en PNG, con su catálogo y el enlace al archivo de Figma |
 
-> El código aún no existe: la tarea **T-010** crea el esqueleto. Cuando exista, su estructura será la de [`estructura-repo.md`](docs/03-construction/estructura-repo.md).
+> El esqueleto existe desde **T-010**. Su estructura es la de [`estructura-repo.md`](docs/03-construction/estructura-repo.md).
 
 ## Las reglas que no se negocian
 
@@ -70,17 +70,23 @@ Sigue el procedimiento de [`docs/01-requirements/proceso-documentar-actividad.md
 
 ## Comandos
 
-> Aún no existen: los crea **T-010**. Al crearlos, se documentan aquí y en [`entorno-desarrollo.md`](docs/03-construction/entorno-desarrollo.md).
-
-| Comando | Qué hará |
+| Comando | Qué hace |
 |---|---|
 | `pnpm dev` | Nuxt en desarrollo |
-| `pnpm dev:worker` | Workers |
+| `pnpm dev:worker` | Workers en desarrollo |
+| `pnpm build` | Compila para producción |
+| `pnpm lint` | ESLint + Stylelint |
+| `pnpm format` / `format:check` | Prettier |
+| `pnpm typecheck` | `vue-tsc` sobre los cuatro ámbitos del monorepo |
+| `pnpm test` | Unitarias y de API (Vitest) |
+| `pnpm test:e2e` | Playwright |
+| `pnpm test:a11y` | axe sobre las pantallas clave |
 | `pnpm verify` | Todo lo que exige CI |
-| `pnpm test` | Unitarias y de API |
-| `pnpm db:migrate` / `db:seed` | Base de datos |
-| `pnpm ui:dev` | Catálogo de componentes |
-| `pnpm gen:module <tipo>-<nombre>` | Esqueleto de módulo |
+| `pnpm db:migrate` / `db:seed` / `db:studio` | Base de datos |
+| `pnpm ui:dev` | Catálogo de componentes (lo crea T-031) |
+| `pnpm gen:module <tipo>-<nombre>` | Esqueleto de módulo (lo crea T-017) |
+
+Detalle y variables de entorno en [`entorno-desarrollo.md`](docs/03-construction/entorno-desarrollo.md).
 
 ## Decisiones ya tomadas (no las revisites sin un ADR)
 

@@ -155,3 +155,31 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# Dependencias y artefactos de construcción
+node_modules/
+.nuxt/
+.output/
+dist/
+.data/
+
+# Entorno
+.env
+.env.*
+!.env.example
+
+# Pruebas
+coverage/
+test-results/
+playwright-report/
+blob-report/
+.playwright/
+
+# Prisma
+prisma/generated/
+
+# Editor y sistema
+.DS_Store
+*.local
+.eslintcache
+.stylelintcache

@@ -1,13 +1,11 @@
 # Entorno de desarrollo
 
-> El proyecto aún no está inicializado: la tarea **T-010** crea el esqueleto. Este documento describe el objetivo y se actualiza al completarla.
-
 ## Requisitos
 
 | Herramienta | Versión |
 |---|---|
-| Node | 22 LTS (fijada en `.nvmrc`) |
-| pnpm | 9+ |
+| Node | 22 o superior (`.nvmrc` fija 22; el equipo de desarrollo actual usa 24) |
+| pnpm | 10+ (`packageManager` fija la versión exacta) |
 | Docker Desktop | Para Postgres, Redis y ClamAV |
 
 ## Puesta en marcha
@@ -44,16 +42,18 @@ pnpm dev
 | `pnpm dev:worker` | Workers en desarrollo |
 | `pnpm build` | Compila para producción |
 | `pnpm lint` | ESLint + Stylelint |
+| `pnpm format` | Prettier sobre todo el repositorio |
+| `pnpm format:check` | Prettier en modo comprobación (lo que corre CI) |
 | `pnpm typecheck` | `vue-tsc` |
 | `pnpm test` | Unitarias y de API (Vitest) |
 | `pnpm test:e2e` | Playwright |
-| `pnpm test:a11y` | axe sobre las pantallas clave |
+| `pnpm test:a11y` | axe sobre las pantallas clave (proyecto `a11y` de Playwright) |
 | `pnpm verify` | Todo lo que exige CI |
 | `pnpm db:migrate` | Aplica migraciones |
 | `pnpm db:seed` | Datos de ejemplo |
 | `pnpm db:studio` | Prisma Studio |
-| `pnpm ui:dev` | Catálogo de componentes |
-| `pnpm gen:module <tipo>-<nombre>` | Esqueleto de módulo |
+| `pnpm ui:dev` | Catálogo de componentes (lo crea T-031) |
+| `pnpm gen:module <tipo>-<nombre>` | Esqueleto de módulo (lo crea T-017) |
 
 ## Variables de entorno
 
@@ -84,3 +84,16 @@ Todas se validan al arrancar; si falta una obligatoria, el proceso no levanta.
 ## Autenticación en desarrollo
 
 Pedir credenciales de Google a cada persona que desarrolle es un estorbo. En desarrollo y en pruebas se admite un proveedor de identidad simulado, activado por `AUTH_DEV_PROVIDER=true`, que **el arranque rechaza si `NODE_ENV=production`**.
+
+## Comprobación del tipado
+
+El tipado no se comprueba con un solo `tsc`: Nuxt 4 genera un `tsconfig` por
+ámbito (app, servidor, configuración) con rutas distintas, y el código que no
+pasa por Nuxt —`core/`, `worker/`, `scripts/`, `tests/`— necesita el suyo,
+`tsconfig.tools.json`. `pnpm typecheck` los recorre los cuatro.
+
+## Diferencias conocidas del entorno
+
+- `vue-tsc` avisa de que no encuentra `vue-router/volar/sfc-route-blocks`. Es un
+  desajuste entre Nuxt 4.7 y `vue-router` 4.6, que retiró ese subcamino. Es
+  ruido: no afecta al resultado de la comprobación.

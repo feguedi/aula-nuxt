@@ -1,0 +1,11 @@
+// Esquema del núcleo. Las entidades llegan en la fase 2 (T-013 en adelante).
+// Convención de nombres: tabla en snake_case singular (ver convenciones-codigo.md).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
