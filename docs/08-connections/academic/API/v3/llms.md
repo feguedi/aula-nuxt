@@ -1,0 +1,61 @@
+# Academic Documentation
+
+> Documentation for Academic
+
+## API Reference
+- [Inicio](https://academic-devs.readme.io/reference/getting-started-with-your-api.md): Esta documentación contiene las referencias para uso de los servicios web disponibles para creación de integraciones con Academic.
+- [Listado](https://academic-devs.readme.io/reference/control-escolar-alumnos-listado.md): Devuelve una lista de alumnos
+- [Informacion](https://academic-devs.readme.io/reference/alumno-informacion.md): Devuelve la información del alumno.
+- [Registro](https://academic-devs.readme.io/reference/control-escolar-alumnos-registro.md)
+- [Listado](https://academic-devs.readme.io/reference/control-escolar-calificaciones-listado.md): Devuelve una lista de calificaciones
+- [Registro](https://academic-devs.readme.io/reference/control-escolar-calificaciones-registro.md)
+- [Registro-BO](https://academic-devs.readme.io/reference/registro-copy.md)
+- [Listado](https://academic-devs.readme.io/reference/control-escolar-incidencias-listado.md): Devuelve una lista de las incidencias
+- [Listado](https://academic-devs.readme.io/reference/control-escolar-inscripciones-administrativas-listado.md): Devuelve una lista de las inscripciones administrativas de un alumno
+- [Información](https://academic-devs.readme.io/reference/inscripcion-administrativa-info.md): Devuelve la información de una inscripción.
+- [Registro](https://academic-devs.readme.io/reference/inscripcion-administrativa-registro.md)
+- [Listado](https://academic-devs.readme.io/reference/control-escolar-inscripciones-academicas-listado.md): Devuelve una lista de inscripciones académicas de una inscripción administrativa
+- [Registro](https://academic-devs.readme.io/reference/hhhh.md): Registra una inscripción académica
+- [Listado](https://academic-devs.readme.io/reference/catalogos-familias-listado.md): Devuelve una lista de familias registradas.
+- [Información](https://academic-devs.readme.io/reference/familias-informacion.md): Devuelve la información de una familia.
+- [Horarios de clase](https://academic-devs.readme.io/reference/horarios-clase-lista.md): Devuelve una lista de inscripciones académicas de una inscripción administrativa
+- [Inasistencias](https://academic-devs.readme.io/reference/horarios-de-clase-copy.md): Devuelve una lista de inscripciones académicas de una inscripción administrativa
+- [Grupos de clase configurados](https://academic-devs.readme.io/reference/grupos-clase-configurados.md): Devuelve una lista de inscripciones académicas de una inscripción administrativa
+- [Listado](https://academic-devs.readme.io/reference/administracion-empleado-listado.md): Devuelve una lista de empleados
+- [Registro](https://academic-devs.readme.io/reference/registro-empleado.md): API Registrar Empleado
+- [Facturas](https://academic-devs.readme.io/reference/pagos-copy.md): Obtiene los comprobantes fiscales (CFDI) registrados en el sistema.
+- [Pagos](https://academic-devs.readme.io/reference/ventas-copy.md): Obtienes los pagos registrados en el sistema.
+- [Ventas](https://academic-devs.readme.io/reference/ventas.md): Obtiene las ventas registradas en el sistema.
+- [Listado](https://academic-devs.readme.io/reference/crm-propectos-listado.md): Devuelve una lista de Prospectos
+- [Registro](https://academic-devs.readme.io/reference/crm-propectos-registro.md)
+- [Registro](https://academic-devs.readme.io/reference/crm-students-reproceso-registro.md)
+- [Registro](https://academic-devs.readme.io/reference/crm-intereses-registro.md)
+- [Proceso](https://academic-devs.readme.io/reference/crm-proceso-de-admision.md)
+- [Colonias](https://academic-devs.readme.io/reference/catalogos-colonias-listar.md): Devuelve una lista de colonias por código postal
+- [Datos Adicionales](https://academic-devs.readme.io/reference/catalogos-datos-adicionales-listar.md)
+- [Departamentos](https://academic-devs.readme.io/reference/catalogos-departamentos-listar.md): Devuelve una lista de los departamentos.
+- [Departamentos por plantel](https://academic-devs.readme.io/reference/catalogos-departamentos-por-plantel-listar.md): Devuelve una lista de los departamentos del plantel indicado
+- [Escuelas Procedencia](https://academic-devs.readme.io/reference/catalogos-generales-escuelas-procedencia-listar.md): API consulta Escuelas de procedencia
+- [Estados](https://academic-devs.readme.io/reference/catalogo-estado-listar.md)
+- [Estados civiles](https://academic-devs.readme.io/reference/estados-civiles.md): Lista el catálogo de estados civiles disponibles en el sistema
+- [Generos](https://academic-devs.readme.io/reference/cagtalogo-genero-listar.md)
+- [Jerarquía Familiares](https://academic-devs.readme.io/reference/catalogos-jerarquía-familiares-listar.md)
+- [Nombramientos](https://academic-devs.readme.io/reference/catalogos-nombramientos-listar.md): Devuelve una lista de nombramientos.
+- [Paises](https://academic-devs.readme.io/reference/catalogos-paises-listar.md)
+- [Proveedores Digitales](https://academic-devs.readme.io/reference/catalogos-generales-proveedores-digitales-listar.md): API consulta de proveedores digitales
+- [Puestos](https://academic-devs.readme.io/reference/catalogos-puestos-listar.md): Devuelve una lista de los puestos de trabajo.
+- [Roles de usuario](https://academic-devs.readme.io/reference/catalogos-roles-usuario-listar.md): Devuelve una lista de los roles de usuario.
+- [Turnos](https://academic-devs.readme.io/reference/catalogos-generales-turnos-listar.md): Apis consulta de turnos
+- [Aulas](https://academic-devs.readme.io/reference/grupos-copy.md): Obtienes las aulas disponibles en el sistema.
+- [Criterios de evaluación](https://academic-devs.readme.io/reference/criterios-evaluacion.md): Obtiene los criterios de evaluación relacionados a una asignatura y un plan de estudios específicos.
+- [Grupos](https://academic-devs.readme.io/reference/planteles-copy.md): Obtienes los grupos académicos disponibles en el sistema.
+- [Ofertas](https://academic-devs.readme.io/reference/catalogos-ofertas-listado.md): Obtienes las ofertas educativas disponibles en el sistema.
+- [Periodos](https://academic-devs.readme.io/reference/catalogos-generales-periodos-listar.md): Obtienes los periodos académicos disponibles en el sistema.
+- [Planes de estudio](https://academic-devs.readme.io/reference/catalogos-planes-de-estudio-listar.md): Obtienes los planes de estudio relacionados a una oferta educativa específica.
+- [Planteles](https://academic-devs.readme.io/reference/catalogos-planteles-listar.md): Obtienes los planteles disponibles en el sistema.
+- [Jornadas laborales](https://academic-devs.readme.io/reference/catalogos-jornadas-laborales-listar.md): Obtienes las jornadas laborales disponibles en el sistema.
+- [Periodicidades de pago](https://academic-devs.readme.io/reference/catalogos-periodicidades-de-pago-listar.md): Obtienes las periodicidades de pago disponibles en el sistema.
+- [Planes de pago](https://academic-devs.readme.io/reference/catalogos-planes-de-pago-listar.md): Obtienes los planes de pago disponibles en el sistema.
+- [Planes de Pago](https://academic-devs.readme.io/reference/planes-de-pago.md): Asigna planes de pagos a alumnos mediante su inscripción administrativa.
+- [Regímenes de contratación](https://academic-devs.readme.io/reference/catalogos-regimenes-de-contratacion-listar.md): Obtienes los regímenes de contratación disponibles en el sistema.
+- [Regímenes fiscales](https://academic-devs.readme.io/reference/catalogos-regimenes-fiscales-listar.md): Obtienes los regímenes fiscales disponibles en el sistema.
