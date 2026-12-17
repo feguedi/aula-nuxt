@@ -9,3 +9,15 @@ datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
 }
+
+/// TEMPORAL — recorrido vertical de la fase 1 (T-012).
+/// Existe solo para comprobar que Nuxt, Prisma, PostgreSQL y la capa de
+/// servicio encajan. **Se borra al terminar la fase 2**, junto con su
+/// migración, su servicio, su endpoint y su pantalla.
+model SmokeNote {
+  id        Int      @id @default(autoincrement())
+  title     String   @db.VarChar(200)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("smoke_note")
+}

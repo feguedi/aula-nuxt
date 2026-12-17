@@ -9,7 +9,7 @@ Estados: `todo` · `doing` · `done` · `blocked`. Plantilla en [`_template-tare
 | Fase | Tareas | Estado |
 |---|---|---|
 | 0 — Documentación | T-001 … T-003 | `done` |
-| 1 — Esqueleto técnico | T-010 … T-012 | `doing` |
+| 1 — Esqueleto técnico | T-010 … T-012 | `done` |
 | 2 — Núcleo | T-013 … T-017 | `todo` |
 | 3 — Acceso | T-020 … T-023 | `todo` |
 | 4 — Design system | T-030 … T-034 | `todo` |
@@ -67,11 +67,13 @@ Estados: `todo` · `doing` · `done` · `blocked`. Plantilla en [`_template-tare
 - **REQ:** REQ-907
 
 ### T-012 — CI y recorrido vertical desechable
-- **Estado:** todo · **Fase:** 1 · **Depende de:** T-011
+- **Estado:** done · **Fase:** 1 · **Depende de:** T-011 · **Versión:** v0.3.0
 - Flujo de CI con los trabajos bloqueantes; y una pantalla mínima que lee de Postgres y comprueba un permiso de mentira, para validar que el stack encaja. **Se borra al terminar la fase 2.**
 - **Criterios:**
-  - [ ] CI en verde sobre `main`.
-  - [ ] Las pruebas de API corren contra Postgres y Redis efímeros.
+  - [x] CI en verde sobre `main`.
+  - [x] Las pruebas de API corren contra Postgres y Redis efímeros.
+
+> **Qué hay que borrar al cerrar la fase 2:** el modelo `SmokeNote` y su migración, `server/utils/fake-access.ts`, `server/repositories/smoke.repository.ts`, `server/services/smoke.service.ts`, `server/api/smoke/`, `app/pages/smoke.vue`, `tests/api/smoke.test.ts` y `tests/e2e/smoke.spec.ts`.
 - **REQ:** REQ-902
 
 ---

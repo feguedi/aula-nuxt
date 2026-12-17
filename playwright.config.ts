@@ -6,7 +6,10 @@ export default defineConfig({
   testDir: './tests/e2e',
   // Un fallo intermitente se arregla o se borra el mismo día: no se reintenta.
   retries: 0,
-  fullyParallel: true,
+  // Los recorridos comparten una base de datos real: en paralelo se pisan
+  // los datos unos a otros. Se ejecutan en serie a propósito.
+  fullyParallel: false,
+  workers: 1,
   forbidOnly: !!process.env.CI,
   reporter: process.env.CI ? [['github'], ['html', { open: 'never' }]] : [['list']],
   use: {
@@ -16,7 +19,11 @@ export default defineConfig({
     locale: 'es-MX',
   },
   projects: [
-    { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
+    {
+      name: 'chromium',
+      testIgnore: /.*\.a11y\.spec\.ts/,
+      use: { ...devices['Desktop Chrome'] },
+    },
     { name: 'a11y', testMatch: /.*\.a11y\.spec\.ts/, use: { ...devices['Desktop Chrome'] } },
   ],
   webServer: {

@@ -2,6 +2,19 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versionado semántico.
 
+## [0.3.0] — 2026-12-17
+
+### Añadido
+- Flujo de integración continua (T-012) con siete trabajos; `test-api` y `e2e` levantan PostgreSQL y Redis efímeros.
+- Recorrido vertical desechable: pantalla que lee de PostgreSQL pasando por repositorio y servicio, con la comprobación de permiso en el servicio. Se borra al terminar la fase 2.
+- Pruebas separadas en proyectos `unit` y `api`, cuatro recorridos de Playwright y la primera comprobación de accesibilidad con axe.
+
+### Corregido
+- El elemento `html` no declaraba idioma (WCAG 2.1, criterio 3.1.1). Lo encontró la primera ejecución de axe.
+
+### Observado
+- La ventana de hidratación de Nuxt deja controles visibles pero inertes, cosa que no ocurre en Moodle. Anotado como D-11.
+
 ## [0.2.0] — 2026-12-17
 
 ### Añadido

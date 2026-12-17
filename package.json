@@ -1,6 +1,6 @@
 {
   "name": "aula-nuxt",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@10.15.0",
@@ -31,7 +31,9 @@
     "db:studio": "prisma studio",
     "db:generate": "prisma generate",
     "ui:dev": "echo \"Catalogo de componentes: lo crea T-031\" && exit 1",
-    "gen:module": "tsx scripts/generate-module.ts"
+    "gen:module": "tsx scripts/generate-module.ts",
+    "test:unit": "vitest run --project unit",
+    "test:api": "vitest run --project api"
   },
   "dependencies": {
     "@prisma/client": "^6.1.0",
@@ -43,6 +45,7 @@
     "zod": "^3.24.1"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.10.0",
     "@nuxt/eslint": "^1.0.0",
     "@playwright/test": "^1.49.1",
     "@types/node": "^22.10.5",

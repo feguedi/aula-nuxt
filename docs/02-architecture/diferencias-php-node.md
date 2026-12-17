@@ -90,6 +90,30 @@ La parte que sí hay que construir es el catálogo de cadenas por componente, qu
 
 ---
 
+## D-11 — La página existe antes de responder: la ventana de hidratación
+
+**Estado:** Mitigado · **Afecta a:** toda la interfaz y todas las pruebas e2e · **Detectado en:** T-012
+
+Una página de Moodle llega del servidor ya funcional: el HTML es la interfaz, y
+los formularios responden desde el primer milisegundo porque el navegador los
+maneja de forma nativa. Una página de Nuxt llega renderizada pero **inerte**:
+hay un intervalo entre que el HTML se pinta y que Vue toma el control. Dentro de
+ese intervalo los controles se ven, se pueden pulsar, y lo que se escribe se
+pierde al hidratar.
+
+Apareció como un fallo de prueba: Playwright seleccionaba un valor en un `select`
+y la página seguía mostrando el anterior. No era la prueba: era la ventana de
+hidratación, y a una persona con una conexión lenta le pasa igual.
+
+**Qué se hace:** las pruebas esperan a una marca explícita de hidratación
+(`data-hydrated` en el contenedor) en lugar de a que el elemento sea visible.
+Para la interfaz, la regla es que ningún control que modifique estado se pinte
+habilitado antes de poder responder.
+
+**Queda por decidir** en la fase 4: si esa espera se resuelve con estado
+deshabilitado, con esqueleto de carga, o con las dos cosas según el control.
+Se recoge en el criterio de T-033.
+
 ## Pendientes de evaluar
 
 Se irán resolviendo y documentando cuando la fase correspondiente los toque.

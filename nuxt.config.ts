@@ -6,6 +6,14 @@ export default defineNuxtConfig({
 
   modules: ['@nuxt/eslint'],
 
+  app: {
+    head: {
+      // Sin `lang` un lector de pantalla pronuncia el español con fonética
+      // inglesa. WCAG 2.1 AA, criterio 3.1.1 (REQ-900).
+      htmlAttrs: { lang: 'es' },
+    },
+  },
+
   // Capa 1 y 2 del sistema de diseño. La app nunca importa de Carbon.
   alias: {
     '@aula/core': fileURLToPath(new URL('./core/src', import.meta.url)),

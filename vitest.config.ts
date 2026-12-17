@@ -13,12 +13,7 @@ export default defineConfig({
   test: {
     globals: true,
     environment: 'node',
-    include: [
-      'tests/unit/**/*.test.ts',
-      'tests/api/**/*.test.ts',
-      'core/**/*.test.ts',
-      'server/**/*.test.ts',
-    ],
+    // `include` lo fija cada proyecto de vitest.workspace.ts.
     exclude: ['**/node_modules/**', 'tests/e2e/**'],
     coverage: {
       provider: 'v8',
