@@ -177,6 +177,65 @@ Estados: `todo` · `doing` · `done` · `blocked`. Plantilla en [`_template-tare
   - [ ] Todos los pares de color del tema cumplen el contraste de REQ-900.
 - **ADR:** 0002 · **Riesgo:** R-014
 
+#### Paleta de colores institucionales
+- __Naranja__:
+  - `claro`: #FF6E00
+    - Su paleta:
+      - 50: #fff1e5
+      - 100: #ffe2cc
+      - 200: #ffc599
+      - 300: #ffa866
+      - 400: #ff8b33
+      - 500: #ff6e00
+      - 600: #cc5800
+      - 700: #994200
+      - 800: #662c00
+      - 900: #331600
+      - 950: #240f00
+  - `oscuro` #E9511D
+    - Su paleta:
+      - 50: #fef4ee
+      - 100: #fce7d8
+      - 200: #f8cbb0
+      - 300: #f4a77d
+      - 400: #ee7a49
+      - 500: #e9511d
+      - 600: #db3f1b
+      - 700: #b62e18
+      - 800: #91261b
+      - 900: #752219
+      - 950: #3f0e0b
+
+- __Azul__:
+  - `claro` #006EBF
+    - Su paleta:
+      - 50: #f0f8ff
+      - 100: #e0effe
+      - 200: #b9e1fe
+      - 300: #7cc9fd
+      - 400: #36adfa
+      - 500: #0c93eb
+      - 600: #006ebf
+      - 700: #015ca3
+      - 800: #064f86
+      - 900: #0b426f
+      - 950: #072a4a
+  - `oscuro` #004A87
+    - Su paleta:
+      - 50: #eff7ff
+      - 100: #deeeff
+      - 200: #b6deff
+      - 300: #76c5ff
+      - 400: #2da9ff
+      - 500: #0291f5
+      - 600: #0075d2
+      - 700: #005caa
+      - 800: #004a87
+      - 900: #074073
+      - 950: #04284d
+
+- __Gris__: #F6F6F6
+
 ### T-031 — Catálogo de componentes
 - **Estado:** todo · **Fase:** 4 · **Depende de:** T-030
 - Storybook o Histoire, con ficha, prueba visual y prueba de axe por componente.
