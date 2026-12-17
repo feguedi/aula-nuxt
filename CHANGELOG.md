@@ -2,6 +2,11 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versionado semántico.
 
+## [0.6.1] — 2026-12-17
+
+### Corregido
+- `pnpm verify` no comprobaba el formato. Al eliminar el CI alojado en v0.4.0 se trasladaron cuatro de los siete trabajos y `format:check` se quedó fuera. Ahora `verify` encadena `lint` → `format:check` → `typecheck` → `test` → `build`.
+
 ## [0.6.0] — 2026-12-17
 
 ### Añadido

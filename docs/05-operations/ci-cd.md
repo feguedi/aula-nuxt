@@ -17,6 +17,7 @@ Encadena, y se detiene en el primero que falle:
 | Paso | Qué comprueba | Necesita Docker |
 |---|---|---|
 | `lint` | ESLint + Stylelint + reglas de capas | no |
+| `format:check` | Prettier, sin reformatear nada | no |
 | `typecheck` | `vue-tsc` sobre los cuatro ámbitos del monorepo | no |
 | `test` | unitarias y de API | **sí** (Postgres) |
 | `build` | que compila para producción | no |

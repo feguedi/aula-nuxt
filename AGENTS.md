@@ -81,7 +81,7 @@ Sigue el procedimiento de [`docs/01-requirements/proceso-documentar-actividad.md
 | `pnpm test` | Unitarias y de API (Vitest) |
 | `pnpm test:e2e` | Playwright |
 | `pnpm test:a11y` | axe sobre las pantallas clave |
-| `pnpm verify` | La puerta de calidad: lint + typecheck + pruebas + build. No hay CI alojado ([ADR-0014](docs/02-architecture/adr/0014-verificacion-local-sin-ci-alojado.md)) |
+| `pnpm verify` | La puerta de calidad: lint + formato + typecheck + pruebas + build. No hay CI alojado ([ADR-0014](docs/02-architecture/adr/0014-verificacion-local-sin-ci-alojado.md)) |
 | `pnpm db:migrate` / `db:seed` / `db:studio` | Base de datos |
 | `pnpm ui:dev` | Catálogo de componentes (lo crea T-031) |
 | `pnpm gen:module <tipo>-<nombre>` | Esqueleto de módulo (lo crea T-017) |
