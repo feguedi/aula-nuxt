@@ -2,6 +2,44 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versionado semántico.
 
+## [0.3.0] — 2026-12-17
+
+### Añadido
+- Flujo de integración continua (T-012) con siete trabajos; `test-api` y `e2e` levantan PostgreSQL y Redis efímeros.
+- Recorrido vertical desechable: pantalla que lee de PostgreSQL pasando por repositorio y servicio, con la comprobación de permiso en el servicio. Se borra al terminar la fase 2.
+- Pruebas separadas en proyectos `unit` y `api`, cuatro recorridos de Playwright y la primera comprobación de accesibilidad con axe.
+
+### Corregido
+- El elemento `html` no declaraba idioma (WCAG 2.1, criterio 3.1.1). Lo encontró la primera ejecución de axe.
+
+### Observado
+- La ventana de hidratación de Nuxt deja controles visibles pero inertes, cosa que no ocurre en Moodle. Anotado como D-11.
+
+## [0.2.0] — 2026-12-17
+
+### Añadido
+- Infraestructura local (T-011): `compose.yaml` con PostgreSQL 16, Redis 7 y ClamAV 1.4, cada uno con su sonda de salud.
+- Validación tipada del entorno al arrancar: dieciocho variables, con mensaje que nombra cada una que falta, y rechazo del proveedor de identidad simulado en producción.
+- Sondas `/api/healthz` y `/api/readyz`, esta última con comprobación real de Postgres y Redis y respuesta 503 cuando alguno falla.
+
+### Observado
+- En `nuxt dev` un entorno inválido no tumba el proceso: Nitro captura el fallo del plugin y sirve 500. En el artefacto construido sí termina con código 1.
+
+## [0.1.0] — 2026-12-17
+
+### Añadido
+- Esqueleto del monorepo (T-010): pnpm workspaces, Nuxt 4 sobre Nitro, TypeScript estricto, ESLint, Stylelint, Prettier, Vitest, Playwright y Prisma, con `pnpm verify` en verde.
+- Paquetes `@aula/core`, `@aula/tokens`, `@aula/ui` y `@aula/config`, y tipos nominales para los identificadores.
+- Contratos de los sistemas externos en `docs/08-connections/`: SRH y Academic.
+- Bitácora de versiones en `docs/logs/`, y el registro de diferencias entre PHP y Node en `docs/02-architecture/diferencias-php-node.md`.
+
+### Cambiado
+- P-01, P-02 y P-03 cerradas; T-022 y T-030 dejan de estar bloqueadas.
+- `AGENTS.md` y `entorno-desarrollo.md` documentan los comandos reales.
+
+### Observado
+- SRH solo expone empleados: los alumnos están en Academic. Abiertas P-08 y P-09.
+
 ## [Sin publicar]
 
 ### Añadido

@@ -1,0 +1,30 @@
+{
+  "extends": "./packages/config/tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2023"],
+    "types": ["node", "vitest/globals"],
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noImplicitReturns": true,
+    "paths": {
+      "@aula/core": ["./core/src"],
+      "@aula/core/*": ["./core/src/*"],
+      "@aula/ui": ["./packages/ui/src"],
+      "@aula/ui/*": ["./packages/ui/src/*"],
+      "@aula/tokens": ["./packages/tokens/src"],
+      "@aula/tokens/*": ["./packages/tokens/src/*"],
+      "~~/*": ["./*"]
+    }
+  },
+  "include": [
+    "core/**/*.ts",
+    "packages/*/src/**/*.ts",
+    "worker/**/*.ts",
+    "scripts/**/*.ts",
+    "prisma/**/*.ts",
+    "tests/**/*.ts",
+    "vitest.config.ts",
+    "playwright.config.ts"
+  ],
+  "exclude": ["node_modules", ".nuxt", ".output", "dist", "**/dist"]
+}

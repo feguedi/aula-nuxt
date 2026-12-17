@@ -1,0 +1,12 @@
+.nuxt
+.output
+dist
+coverage
+node_modules
+pnpm-lock.yaml
+playwright-report
+test-results
+
+# La documentación se escribe a mano, en español, con su propio formato.
+docs
+*.md

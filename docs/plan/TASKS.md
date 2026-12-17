@@ -9,7 +9,7 @@ Estados: `todo` · `doing` · `done` · `blocked`. Plantilla en [`_template-tare
 | Fase | Tareas | Estado |
 |---|---|---|
 | 0 — Documentación | T-001 … T-003 | `done` |
-| 1 — Esqueleto técnico | T-010 … T-012 | `todo` |
+| 1 — Esqueleto técnico | T-010 … T-012 | `done` |
 | 2 — Núcleo | T-013 … T-017 | `todo` |
 | 3 — Acceso | T-020 … T-023 | `todo` |
 | 4 — Design system | T-030 … T-034 | `todo` |
@@ -48,30 +48,32 @@ Estados: `todo` · `doing` · `done` · `blocked`. Plantilla en [`_template-tare
 ## Fase 1 — Esqueleto técnico
 
 ### T-010 — Scaffold del monorepo
-- **Estado:** todo · **Fase:** 1 · **Depende de:** —
+- **Estado:** done · **Fase:** 1 · **Depende de:** — · **Versión:** v0.1.0
 - pnpm workspaces, Nuxt 4, TypeScript estricto, ESLint, Stylelint, Prettier, Vitest, Playwright, Prisma.
 - **Criterios:**
-  - [ ] `pnpm dev`, `build`, `lint`, `typecheck`, `test`, `verify` funcionan.
-  - [ ] `tsconfig` con `strict`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`.
-  - [ ] Estructura igual a [estructura-repo.md](../03-construction/estructura-repo.md).
-  - [ ] Comandos documentados en `AGENTS.md` y en `entorno-desarrollo.md`.
+  - [x] `pnpm dev`, `build`, `lint`, `typecheck`, `test`, `verify` funcionan.
+  - [x] `tsconfig` con `strict`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`.
+  - [x] Estructura igual a [estructura-repo.md](../03-construction/estructura-repo.md).
+  - [x] Comandos documentados en `AGENTS.md` y en `entorno-desarrollo.md`.
 - **REQ:** REQ-906 · **ADR:** 0007
 
 ### T-011 — Infraestructura local y validación de entorno
-- **Estado:** todo · **Fase:** 1 · **Depende de:** T-010
+- **Estado:** done · **Fase:** 1 · **Depende de:** T-010 · **Versión:** v0.2.0
 - `docker-compose` con Postgres, Redis y ClamAV; validación tipada de variables de entorno al arrancar.
 - **Criterios:**
-  - [ ] `docker compose up -d` levanta los tres servicios.
-  - [ ] Falta una variable obligatoria → el proceso no arranca y dice cuál.
-  - [ ] `/healthz` y `/readyz` responden.
+  - [x] `docker compose up -d` levanta los tres servicios.
+  - [x] Falta una variable obligatoria → el proceso no arranca y dice cuál.
+  - [x] `/healthz` y `/readyz` responden.
 - **REQ:** REQ-907
 
 ### T-012 — CI y recorrido vertical desechable
-- **Estado:** todo · **Fase:** 1 · **Depende de:** T-011
+- **Estado:** done · **Fase:** 1 · **Depende de:** T-011 · **Versión:** v0.3.0
 - Flujo de CI con los trabajos bloqueantes; y una pantalla mínima que lee de Postgres y comprueba un permiso de mentira, para validar que el stack encaja. **Se borra al terminar la fase 2.**
 - **Criterios:**
-  - [ ] CI en verde sobre `main`.
-  - [ ] Las pruebas de API corren contra Postgres y Redis efímeros.
+  - [x] CI en verde sobre `main`.
+  - [x] Las pruebas de API corren contra Postgres y Redis efímeros.
+
+> **Qué hay que borrar al cerrar la fase 2:** el modelo `SmokeNote` y su migración, `server/utils/fake-access.ts`, `server/repositories/smoke.repository.ts`, `server/services/smoke.service.ts`, `server/api/smoke/`, `app/pages/smoke.vue`, `tests/api/smoke.test.ts` y `tests/e2e/smoke.spec.ts`.
 - **REQ:** REQ-902
 
 ---
@@ -151,7 +153,7 @@ Estados: `todo` · `doing` · `done` · `blocked`. Plantilla en [`_template-tare
 - **REQ:** REQ-008 · **Prueba:** E-02
 
 ### T-022 — Integración con SRH
-- **Estado:** todo · **Fase:** 3 · **Depende de:** T-020 · **Bloqueada por:** pregunta abierta P-02
+- **Estado:** todo · **Fase:** 3 · **Depende de:** T-020
 - Adaptador aislado, tiempos de espera, reintentos, cortocircuito, tarea de resincronización.
 - **Criterios:**
   - [ ] Alta institucional rellena los datos desde SRH.
@@ -169,7 +171,7 @@ Estados: `todo` · `doing` · `done` · `blocked`. Plantilla en [`_template-tare
 ## Fase 4 — Design system
 
 ### T-030 — Paquete de tokens
-- **Estado:** todo · **Fase:** 4 · **Depende de:** T-010 · **Bloqueada por:** pregunta abierta P-01
+- **Estado:** todo · **Fase:** 4 · **Depende de:** T-010
 - Escala de Carbon + paleta institucional, en dos niveles (primitivos y semánticos), con temas claro y oscuro.
 - **Criterios:**
   - [ ] Tokens exportados como variables CSS, documentados con ejemplos.

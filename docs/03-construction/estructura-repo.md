@@ -19,7 +19,8 @@ aula-nuxt/
 │   └── fixtures/             datos de prueba y sembrado
 ├── docs/                     esta documentación
 ├── scripts/                  utilidades de desarrollo y operación
-├── docker/                   Dockerfile y compose
+├── compose.yaml              infraestructura local (db, cache, av)
+├── docker/                   Dockerfile de la aplicación
 └── .github/workflows/        CI
 ```
 
@@ -46,3 +47,11 @@ aula-nuxt/
 | `~~/server` | `server/` |
 
 Importar con rutas relativas que salgan del paquete (`../../../core`) está prohibido por lint.
+
+## Una desviación deliberada
+
+El `compose.yaml` de la infraestructura local está en la **raíz**, no en
+`docker/`. Así `docker compose up -d db cache av` funciona tal como lo
+documenta [`entorno-desarrollo.md`](entorno-desarrollo.md), sin arrastrar un
+`-f docker/compose.yml` en cada invocación. `docker/` guarda el `Dockerfile`
+de la imagen de la aplicación.

@@ -1,0 +1,57 @@
+# Infraestructura local. El Dockerfile de la aplicación vive en docker/.
+#
+#   docker compose up -d db cache av
+#
+# Los puertos se pueden mover con variables de entorno para no chocar con
+# otros proyectos: DB_PORT, REDIS_PORT, CLAMAV_PORT.
+
+name: aula
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: aula
+      POSTGRES_PASSWORD: aula
+      POSTGRES_DB: aula
+      # Determinista para las pruebas: el mismo orden en todas las máquinas.
+      LANG: C
+    command: ['postgres', '-c', 'fsync=off', '-c', 'synchronous_commit=off']
+    ports:
+      - '${DB_PORT:-5432}:5432'
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U aula -d aula']
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  cache:
+    image: redis:7-alpine
+    command: ['redis-server', '--save', '', '--appendonly', 'no']
+    ports:
+      - '${REDIS_PORT:-6379}:6379'
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  av:
+    image: clamav/clamav:1.4
+    ports:
+      - '${CLAMAV_PORT:-3310}:3310'
+    volumes:
+      - av-data:/var/lib/clamav
+    healthcheck:
+      # La primera descarga de firmas tarda varios minutos: por eso start_period.
+      test: ['CMD-SHELL', 'clamdscan --ping 1 || exit 1']
+      interval: 10s
+      timeout: 10s
+      retries: 30
+      start_period: 300s
+
+volumes:
+  db-data:
+  av-data:
