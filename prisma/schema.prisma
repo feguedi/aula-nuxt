@@ -21,3 +21,57 @@ model SmokeNote {
 
   @@map("smoke_note")
 }
+
+// ---------------------------------------------------------------------------
+// Contextos (T-013) — REQ-010, ADR-0008
+// ---------------------------------------------------------------------------
+
+/// Niveles de la jerarquía de contextos.
+///
+/// El orden importa: define quién puede ser padre de quién. La regla vive en
+/// `core/src/context/levels.ts`, no aquí, porque la base de datos no sabe
+/// validar jerarquías y fingir que sí sería engañoso.
+enum ContextLevel {
+  SYSTEM
+  CATEGORY
+  COURSE
+  MODULE
+  USER
+  BLOCK
+
+  @@map("context_level")
+}
+
+/// Nodo de la jerarquía de contextos: el lugar donde se cuelgan los permisos
+/// y los archivos.
+///
+/// `path` es una **ruta materializada** con los identificadores de todos los
+/// ancestros y el propio, entre barras y **terminada en barra**: `/1/4/9/`.
+/// La barra final no es decorativa: sin ella, buscar descendientes con
+/// `path LIKE '/1/4/9%'` encontraría también `/1/4/90/`, que no lo es.
+///
+/// Resolver permisos es entonces una consulta, no un recorrido. El precio es
+/// recalcular rutas al mover un nodo, que ocurre poco (ver modelo-datos.md).
+model Context {
+  id         Int          @id @default(autoincrement())
+  level      ContextLevel
+  /// Identificador de la fila a la que este contexto representa (el curso, la
+  /// categoría, la persona). El contexto de sistema usa 0: no representa nada.
+  instanceId Int          @map("instance_id")
+  parentId   Int?         @map("parent_id")
+  /// Ruta materializada terminada en barra. La escribe el servicio, nunca
+  /// quien llama: una ruta a mano es una jerarquía corrupta.
+  path       String       @db.VarChar(255)
+  /// Profundidad, empezando en 1 para el sistema. Es redundante con `path` a
+  /// propósito: evita contar barras en cada consulta.
+  depth      Int
+  createdAt  DateTime     @default(now()) @map("created_at")
+
+  parent   Context?  @relation("ContextTree", fields: [parentId], references: [id], onDelete: Cascade)
+  children Context[] @relation("ContextTree")
+
+  @@unique([level, instanceId])
+  @@index([path])
+  @@index([parentId])
+  @@map("context")
+}

@@ -10,7 +10,7 @@ Estados: `todo` · `doing` · `done` · `blocked`. Plantilla en [`_template-tare
 |---|---|---|
 | 0 — Documentación | T-001 … T-003 | `done` |
 | 1 — Esqueleto técnico | T-010 … T-012 | `done` |
-| 2 — Núcleo | T-013 … T-017 | `todo` |
+| 2 — Núcleo | T-013 … T-017 | `doing` |
 | 3 — Acceso | T-020 … T-023 | `todo` |
 | 4 — Design system | T-030 … T-034 | `todo` |
 | 5 — Estructura académica | T-040 … T-053 | `todo` |
@@ -84,12 +84,15 @@ Estados: `todo` · `doing` · `done` · `blocked`. Plantilla en [`_template-tare
 ## Fase 2 — Núcleo
 
 ### T-013 — Contextos
-- **Estado:** todo · **Fase:** 2 · **Depende de:** T-012
+- **Estado:** done · **Fase:** 2 · **Depende de:** T-012 · **Versión:** v0.5.0
 - Jerarquía con ruta materializada, creación y borrado en cascada, recálculo al mover.
 - **Criterios:**
-  - [ ] Crear curso crea su contexto con la ruta correcta.
-  - [ ] Mover un curso recalcula las rutas de su contexto y de sus módulos.
-  - [ ] Borrar un contexto borra en cascada asignaciones, anulaciones y archivos.
+  - [x] Crear curso crea su contexto con la ruta correcta.
+  - [x] Mover un curso recalcula las rutas de su contexto y de sus módulos.
+  - [x] Borrar un contexto borra en cascada su descendencia.
+  - [ ] Borrar un contexto borra en cascada asignaciones y anulaciones → **lo verifica T-014**, que es quien crea esas tablas.
+  - [ ] Borrar un contexto borra en cascada las áreas de archivo → **lo verifica T-016**.
+- **Archivos:** `core/src/context/`, `server/repositories/context.repository.ts`, `server/services/context.service.ts`, `tests/unit/context-path.test.ts`, `tests/api/context.test.ts`
 - **REQ:** REQ-010 · **ADR:** 0008
 
 ### T-014 — Roles, capacidades y `can()`
@@ -101,6 +104,7 @@ Estados: `todo` · `doing` · `done` · `blocked`. Plantilla en [`_template-tare
   - [ ] Nadie puede otorgar por anulación una capacidad que no posee.
   - [ ] Cambiar una asignación invalida la caché en todas las réplicas.
   - [ ] Resolución en lote para una página con 50 comprobaciones en una sola consulta.
+  - [ ] Borrar un contexto borra en cascada sus asignaciones de rol y sus anulaciones (criterio heredado de T-013, verificable aquí por primera vez).
 - **REQ:** REQ-011 … REQ-014 · **ADR:** 0008 · **Riesgo:** R-005
 
 ### T-015 — Eventos, registro y tareas
@@ -123,6 +127,7 @@ Estados: `todo` · `doing` · `done` · `blocked`. Plantilla en [`_template-tare
   - [ ] El análisis antivirus habla con `clamd` por socket desde un **worker**, nunca desde la petición web (D-09).
   - [ ] Antivirus sin responder → la subida se **rechaza**; nunca se acepta sin analizar.
   - [ ] El hash se calcula en flujo, con el límite de tamaño aplicado durante la lectura (D-05).
+  - [ ] Borrar un contexto borra en cascada sus áreas de archivo (criterio heredado de T-013).
 - **REQ:** REQ-040 … REQ-044 · **ADR:** 0009, 0015 · **Diferencias:** D-05, D-09
 
 ### T-017 — Sistema de módulos

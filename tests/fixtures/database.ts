@@ -6,7 +6,8 @@ import { PrismaClient } from '@prisma/client'
  *
  * Simular Prisma prueba el simulacro (ver `docs/04-testing/estrategia.md`).
  * Aquí se aplica el esquema sobre la base de datos efímera y se devuelve un
- * cliente. En CI la base viene de un servicio del propio flujo.
+ * cliente. La base la levanta `docker compose up -d db` y se elimina al
+ * cerrar la tarea; no hay CI alojado que la ponga (ADR-0014).
  */
 export function applySchema(): void {
   execSync('pnpm exec prisma migrate deploy', {

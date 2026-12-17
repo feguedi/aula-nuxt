@@ -2,6 +2,18 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versionado semántico.
 
+## [0.5.0] — 2026-12-17
+
+### Añadido
+- **T-013 — Contextos.** Jerarquía con ruta materializada (`/1/4/9/`), niveles sistema/categoría/curso/módulo/usuario/bloque, creación, movimiento con recálculo del subárbol en una sola sentencia, y borrado en cascada desde el esquema.
+- `core/src/context/levels.ts` y `core/src/context/path.ts`, exportados en el contrato del núcleo.
+- `server/repositories/context.repository.ts` y `server/services/context.service.ts`.
+- 37 pruebas unitarias y 17 de API contra PostgreSQL real.
+
+### Cambiado
+- `CORE_CONTRACT_VERSION` pasa a `0.2.0`.
+- Los criterios de REQ-010 sobre cascada de asignaciones y archivos se trasladan a T-014 y T-016, que son quienes crean esas tablas; REQ-010 queda como cumplido parcial.
+
 ## [0.4.0] — 2026-12-17
 
 ### Añadido

@@ -11,7 +11,7 @@
 | REQ-007 Sesión | ADR-0011 | T-020 | — | pendiente |
 | REQ-008 Invitación de externos | ADR-0005 | T-021 | E-02 | pendiente |
 | REQ-009 Alta desde SRH | ADR-0010 | T-022 | E-01 | pendiente |
-| REQ-010 Contextos | ADR-0008 | T-013 | — | pendiente |
+| REQ-010 Contextos | ADR-0008 | T-013 | `tests/unit/context-path.test.ts` + `tests/api/context.test.ts` | **cumplido (parcial: la cascada sobre asignaciones y archivos la verifican T-014 y T-016)** |
 | REQ-012 Valores de permiso | ADR-0008 | T-014 | tabla de permisos | pendiente |
 | REQ-013 Roles y asignaciones | ADR-0008 | T-014 | — | pendiente |
 | REQ-020 Categorías | — | T-040 | — | pendiente |
@@ -28,7 +28,7 @@
 | REQ-900 Accesibilidad | — | T-033 | axe | pendiente |
 | REQ-901 Rendimiento | ADR-0003 | T-095 | k6 | pendiente |
 | REQ-903 Seguridad | — | T-094 | — | pendiente |
-| REQ-902 Recorrido vertical y CI | ADR-0003 | T-012 | `tests/api/smoke.test.ts` + `tests/e2e/smoke.spec.ts` | **cumplido (parcial: el presupuesto de disponibilidad es T-095)** |
+| REQ-902 Recorrido vertical y verificación | ADR-0003, ADR-0014 | T-012 | `tests/api/smoke.test.ts` + `tests/e2e/smoke.spec.ts` | **cumplido (parcial: el presupuesto de disponibilidad es T-095)** |
 | REQ-907 Entorno y despliegue local | — | T-011 | `tests/unit/env.test.ts` + `/readyz` | **cumplido** |
 | REQ-906 TypeScript estricto y esqueleto | ADR-0007 | T-010 | `pnpm verify` + `core/src/brand.test.ts` | **cumplido** |
 | REQ-906 Regla de capas | ADR-0002 | T-032 | lint | pendiente |
