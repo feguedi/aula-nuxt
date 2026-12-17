@@ -26,6 +26,7 @@
 | REQ-073 Notificaciones | ADR-0011 | T-072 | E-05 | pendiente |
 | REQ-088 Activación de módulos | ADR-0006 | T-012 | E-08 | pendiente |
 | REQ-900 Accesibilidad | — | T-033 | axe | pendiente |
+| REQ-900 Contraste de color | [contraste-paleta.md](../02-architecture/contraste-paleta.md), ADR-0002 | T-030 | `packages/tokens/src/color/contrast.test.ts` | parcial — pares declarados verificados; faltan variables CSS y cambio de tema |
 | REQ-901 Rendimiento | ADR-0003 | T-095 | k6 | pendiente |
 | REQ-903 Seguridad | — | T-094 | — | pendiente |
 | REQ-902 Recorrido vertical y CI | ADR-0003 | T-012 | `tests/api/smoke.test.ts` + `tests/e2e/smoke.spec.ts` | **cumplido (parcial: el presupuesto de disponibilidad es T-095)** |

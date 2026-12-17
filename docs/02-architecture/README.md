@@ -7,6 +7,7 @@
 | [sistema-de-plugins.md](sistema-de-plugins.md) | Contrato de módulo, ciclo de vida, aislamiento |
 | [api-contratos.md](api-contratos.md) | Diseño de la API REST, errores, paginación, autorización |
 | [capa-design-system.md](capa-design-system.md) | Las tres capas de interfaz y qué puede importar cada una |
+| [contraste-paleta.md](contraste-paleta.md) | Contraste de la paleta institucional y tokens semánticos de color |
 | [diferencias-php-node.md](diferencias-php-node.md) | Dónde el modelo de ejecución de Node obliga a apartarse de Moodle |
 | [adr/](adr/) | Decisiones de arquitectura |
 

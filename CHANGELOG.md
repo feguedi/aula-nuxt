@@ -2,6 +2,22 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versionado semántico.
 
+## [0.5.0] — 2026-12-17
+
+### Añadido
+- Análisis de contraste de la paleta institucional (T-030, parcial): paleta y fórmula de WCAG 2.1 en `packages/tokens/src/color/`, script generador `pnpm run tokens:contraste` y documento [contraste-paleta.md](docs/02-architecture/contraste-paleta.md).
+- Propuesta de veinticinco tokens semánticos de color en español, con la estructura de nombres de Carbon y su asignación en tema claro y oscuro.
+- Prueba de contraste par por par (97 casos) que falla si un par declarado deja de llegar a su umbral.
+
+### Cambiado
+- `.gitignore`: `logs` sin anclar ignoraba también `docs/logs/`; ahora es `/logs/`.
+- `tsconfig.tools.json` incluye los scripts de los paquetes del monorepo.
+- Versión saltada de 0.3.1 a 0.5.0: `v0.4.0` está tomada por la rama de documentación paralela.
+
+### Observado
+- El naranja institucional `#FF6E00` da 2.80:1 sobre blanco: no es un color de texto ni de control en tema claro. El azul `#004A87` no sirve como primer plano en tema oscuro. La paleta no se retocó; el documento dice qué variante usar en cada caso.
+- Abiertas P-14 (rampa de grises), P-15 (colores de estado) y P-16 (alto contraste). T-030 sigue en `todo`.
+
 ## [0.3.0] — 2026-12-17
 
 ### Añadido
