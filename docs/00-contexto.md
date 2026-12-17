@@ -1,6 +1,6 @@
 # Contexto del proyecto
 
-**Fecha de origen:** 2026-12-14 · **Última actualización:** 2026-12-14
+**Fecha de origen:** 2026-12-14 · **Última actualización:** 2026-12-17
 
 Este documento es el punto de entrada narrativo: explica de dónde viene el proyecto, qué se decidió y qué queda abierto, para que cualquier persona o agente de IA retome sin perder el hilo.
 
@@ -44,12 +44,14 @@ No es un port de Moodle. Es una reimplementación: se toman sus **requisitos, su
 
 | # | Pregunta | Bloquea | Estado |
 |---|---|---|---|
-| P-01 | Valores exactos de la paleta institucional UMx (hex, modo claro y oscuro) | T-030 (paquete de tokens) | Abierta |
-| P-02 | Contrato real del sistema SRH: endpoints, forma de la respuesta, campos disponibles, caducidad del token | T-022 (integración SRH) | Abierta |
-| P-03 | Dominio o dominios institucionales a permitir en el login | T-020 | Abierta — se asume `mondragonmexico.edu.mx` por defecto, configurable |
+| P-01 | Valores exactos de la paleta institucional UMx (hex, modo claro y oscuro) | T-030 (paquete de tokens) | **Cerrada 2026-12-17** — paleta entregada en [TASKS.md § T-030](plan/TASKS.md): naranja #FF6E00/#E9511D, azul #006EBF/#004A87, gris #F6F6F6 |
+| P-02 | Contrato real del sistema SRH: endpoints, forma de la respuesta, campos disponibles, caducidad del token | T-022 (integración SRH) | **Cerrada 2026-12-17** — contrato en [08-connections/srh/API.md](08-connections/srh/API.md). Ver P-08: SRH solo cubre empleados |
+| P-03 | Dominio o dominios institucionales a permitir en el login | T-020 | **Cerrada 2026-12-17** — único dominio institucional `mondragonmexico.edu.mx`; los externos entran por invitación de un solo uso (T-021) |
 | P-04 | ¿Hay que importar cursos existentes desde un Moodle en producción (`.mbz`)? | Fase 8 | Abierta |
 | P-05 | ¿Se requerirá actuar como proveedor y/o consumidor LTI frente a herramientas externas? | Fase 8 | Abierta |
 | P-06 | Política de retención y borrado de datos personales (requisito legal aplicable) | T-090 (privacidad) | Abierta |
 | P-07 | Volumen esperado: usuarios activos concurrentes, cursos, GB de archivos | Dimensionamiento en [despliegue.md](05-operations/despliegue.md) | Abierta |
+| P-08 | **SRH solo expone empleados.** Los alumnos, inscripciones, grupos, periodos y planes de estudio viven en **Academic** ([08-connections/academic](08-connections/academic/README.md)), que es una segunda integración no contemplada en ADR-0010. ¿Academic es la fuente de verdad para matriculación, o se matricula a mano en aula-nuxt? | T-022, T-041, T-050, T-051 | Abierta — se construye el adaptador SRH según su contrato y se deja Academic tras el mismo puerto, sin implementar, hasta decidirlo |
+| P-09 | Academic requiere credenciales y entorno de pruebas (la documentación apunta a `academic-devs.readme.io`, sin clave ni URL base). ¿Hay sandbox? | T-022 | Abierta |
 
 > Regla: si durante el desarrollo aparece información que falta, **no se inventa**: se añade aquí como pregunta abierta y se continúa con una suposición explícita y registrada.

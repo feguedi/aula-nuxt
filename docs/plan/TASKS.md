@@ -151,7 +151,7 @@ Estados: `todo` · `doing` · `done` · `blocked`. Plantilla en [`_template-tare
 - **REQ:** REQ-008 · **Prueba:** E-02
 
 ### T-022 — Integración con SRH
-- **Estado:** todo · **Fase:** 3 · **Depende de:** T-020 · **Bloqueada por:** pregunta abierta P-02
+- **Estado:** todo · **Fase:** 3 · **Depende de:** T-020
 - Adaptador aislado, tiempos de espera, reintentos, cortocircuito, tarea de resincronización.
 - **Criterios:**
   - [ ] Alta institucional rellena los datos desde SRH.
@@ -169,13 +169,18 @@ Estados: `todo` · `doing` · `done` · `blocked`. Plantilla en [`_template-tare
 ## Fase 4 — Design system
 
 ### T-030 — Paquete de tokens
-- **Estado:** todo · **Fase:** 4 · **Depende de:** T-010 · **Bloqueada por:** pregunta abierta P-01
+- **Estado:** todo · **Fase:** 4 · **Depende de:** T-010
 - Escala de Carbon + paleta institucional, en dos niveles (primitivos y semánticos), con temas claro y oscuro.
 - **Criterios:**
   - [ ] Tokens exportados como variables CSS, documentados con ejemplos.
   - [ ] Cambiar de tema solo reasigna semánticos.
   - [ ] Todos los pares de color del tema cumplen el contraste de REQ-900.
 - **ADR:** 0002 · **Riesgo:** R-014
+
+#### Paleta de colores institucionales
+- __Naranja__: `claro` #FF6E00, `oscuro` #E9511D
+- __Azul__: `claro` #006EBF, `oscuro` #004A87
+- __Gris__: #F6F6F6
 
 ### T-031 — Catálogo de componentes
 - **Estado:** todo · **Fase:** 4 · **Depende de:** T-030

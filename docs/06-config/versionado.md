@@ -12,6 +12,21 @@
 
 El contrato de `@aula/core` es el más delicado: cada ruptura obliga a tocar todos los módulos. Se agrupan las rupturas en versiones mayores planificadas, no se sueltan de una en una.
 
+
+## Versionado durante la construcción
+
+Mientras el MVP no se entrega, la versión mayor es `0` y la numeración sigue el ritmo del plan de tareas, no el de las publicaciones:
+
+| Qué ocurre | Versión | Etiqueta | Ficha |
+|---|---|---|---|
+| Commit intermedio de una tarea en curso | sube el patch | no | `docs/logs/vX.Y.Z.md` |
+| Tarea `T-xxx` cerrada | sube la minor | `vX.Y.0` | `docs/logs/vX.Y.0.md` |
+| Entrega del MVP (hito H5) | `1.0.0` | `v1.0.0` | sí |
+
+El número vive en el `package.json` de la raíz. Cada versión deja su ficha en [`docs/logs/`](../logs/README.md), con las tareas, los cambios y las observaciones encontradas.
+
+**No se reescribe el historial.** Un defecto introducido por un commit anterior se corrige con un commit nuevo que lo parchea; el commit con el error se queda donde está.
+
 ## Publicaciones
 
 1. Todo lo de la versión está integrado en `main` y en verde.

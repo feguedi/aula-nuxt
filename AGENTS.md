@@ -24,13 +24,15 @@ LMS propio, equivalente funcional de Moodle, construido con Nuxt + TypeScript, P
 |---|---|---|
 | `docs/00-contexto.md` | — | Origen, decisiones, preguntas abiertas |
 | `docs/01-requirements/` | Requisitos | Inventario de Moodle, MVP, REQ, proceso para documentar módulos |
-| `docs/02-architecture/` | Arquitectura y diseño | Vistas C4, modelo de datos, sistema de plugins, API, ADRs |
+| `docs/02-architecture/` | Arquitectura y diseño | Vistas C4, modelo de datos, sistema de plugins, API, diferencias PHP/Node, ADRs |
 | `docs/03-construction/` | Construcción | Estructura, convenciones, flujo de trabajo, entorno |
 | `docs/04-testing/` | Pruebas | Estrategia y matriz de trazabilidad |
 | `docs/05-operations/` | Operaciones | Despliegue, entornos, CI/CD, observabilidad, runbooks |
 | `docs/06-config/` | Gestión de configuración | Versionado y changelog |
 | `docs/07-management/` | Gestión, calidad, seguridad, economía | Plan, DoD, riesgos, modelo de amenazas, métricas, estimación |
 | `docs/plan/` | Gestión | `TASKS.md` y plantilla |
+| `docs/logs/` | Gestión de configuración | Una ficha por versión: tareas, cambios y observaciones |
+| `docs/08-connections/` | Requisitos | Contratos de los sistemas externos: SRH y Academic |
 | `docs/assets/diagramas/` | — | Todos los diagramas en PNG, con su catálogo y el enlace al archivo de Figma |
 
 > El código aún no existe: la tarea **T-010** crea el esqueleto. Cuando exista, su estructura será la de [`estructura-repo.md`](docs/03-construction/estructura-repo.md).
@@ -57,6 +59,10 @@ LMS propio, equivalente funcional de Moodle, construido con Nuxt + TypeScript, P
 3. Cumple sus criterios de aceptación y el [Definition of Done](docs/07-management/definition-of-done.md).
 4. Actualiza: estado a `done`, [`traceability.md`](docs/04-testing/traceability.md) y `CHANGELOG.md`.
 5. Toda decisión estructural nueva → un ADR en `docs/02-architecture/adr/`.
+6. Sube la versión en `package.json` y deja su ficha en [`docs/logs/`](docs/logs/README.md): patch por commit intermedio, minor al cerrar una tarea, con etiqueta `vX.Y.0` solo en las minor.
+7. Si Node no puede cumplir algo que Moodle cumple con PHP, anótalo en [`diferencias-php-node.md`](docs/02-architecture/diferencias-php-node.md). No lo resuelvas en silencio.
+
+**El historial no se reescribe.** Un defecto que viene de un commit anterior se corrige con un commit nuevo que lo parchea.
 
 ### Para documentar o implementar un módulo de Moodle
 
