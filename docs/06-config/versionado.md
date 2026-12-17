@@ -38,3 +38,7 @@ El número vive en el `package.json` de la raíz. Cada versión deja su ficha en
 ## Notas de actualización
 
 Cada versión que requiera una acción manual (migración larga, cambio de variable de entorno, ajuste nuevo obligatorio) lo anota en `docs/06-config/upgrade-notes/vX.Y.Z.md`.
+
+## Ramas en paralelo
+
+La numeración es un recurso compartido y no admite reparto: dos ramas que no se ven suben la minor a la vez y chocan. **La versión se asigna al integrar**, no al trabajar. Quien junta las ramas renumera la ficha, la etiqueta y `package.json`. Ver [docs/logs/README.md](../logs/README.md).

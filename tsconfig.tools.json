@@ -19,6 +19,7 @@
   "include": [
     "core/**/*.ts",
     "packages/*/src/**/*.ts",
+    "packages/*/scripts/**/*.ts",
     "worker/**/*.ts",
     "scripts/**/*.ts",
     "prisma/**/*.ts",

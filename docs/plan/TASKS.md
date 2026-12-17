@@ -169,7 +169,7 @@ Estados: `todo` · `doing` · `done` · `blocked`. Plantilla en [`_template-tare
 - **Estado:** todo · **Fase:** 3 · **Depende de:** T-020
 - Un puerto `DirectorioDePersonas` con **dos adaptadores**: **SRH** para personal docente y administrativo, **Academic** para el estatus del alumnado. Ver [integraciones.md](../08-connections/integraciones.md).
 - Adaptador aislado, tiempos de espera, reintentos, cortocircuito, tarea de resincronización.
-- **Bloqueo parcial:** el adaptador de Academic espera a **P-09** (credenciales y entorno de pruebas). Hasta entonces se declara el puerto y se deja sin implementar; SRH no espera a nada.
+- **Sin sandbox de Academic** (P-09): es un CRM de terceros, de solo lectura, y se desarrolla contra la API real. Las pruebas van contra respuestas grabadas en `tests/fixtures/academic/`, nunca contra el servicio.
 - **Criterios:**
   - [ ] Alta de personal rellena los datos desde SRH.
   - [ ] El servicio que pide una persona no sabe de qué adaptador viene.
@@ -178,10 +178,18 @@ Estados: `todo` · `doing` · `done` · `blocked`. Plantilla en [`_template-tare
   - [ ] SRH caído → no se crea cuenta a medias; se deniega con mensaje claro y se registra.
   - [ ] El token no aparece en registros ni en errores.
   - [ ] Los campos propiedad de SRH son de solo lectura en el perfil.
+  - [ ] El adaptador de Academic **no expone ninguna operación de escritura**, y eso se ve en su tipo.
+  - [ ] Una respuesta de Academic con un campo cambiado da un error con nombre de campo, registrado, no un `undefined` que siga adelante.
 - **REQ:** REQ-009 · **ADR:** 0010 · **Riesgo:** R-012
 
 ### T-023 — Perfil, preferencias y gestión de personas
 - **Estado:** todo · **Fase:** 3 · **Depende de:** T-022
+- Incluye el **bloqueo de acceso por baja de inscripción** (P-11): si el correo institucional sigue vivo pero Academic dice que la persona ya no está inscrita, aula-nuxt bloquea por su cuenta. No se delega en Google.
+- **Criterios:**
+  - [ ] Persona sin inscripción vigente → no entra, y el mensaje dice por qué.
+  - [ ] Bloquear **no borra nada**: entregas, calificaciones y mensajes se conservan y el profesorado los sigue viendo.
+  - [ ] Desbloquear devuelve el acceso sin reconstruir nada.
+  - [ ] Cada bloqueo queda registrado con su motivo y su origen.
 - **REQ:** REQ-002 … REQ-005, REQ-091
 
 ---
@@ -297,6 +305,14 @@ Estados: `todo` · `doing` · `done` · `blocked`. Plantilla en [`_template-tare
 ### T-051 — Autoinscripción, cohortes, metacurso, invitado · **Depende de:** T-050 · **REQ:** REQ-032 … REQ-034, REQ-038
 ### T-052 — Grupos, agrupamientos y modo de grupo · **Depende de:** T-050 · **REQ:** REQ-035 … REQ-037 · **Prueba:** E-09
 ### T-053 — Panel personal · **Depende de:** T-041 · **REQ:** REQ-101
+### T-054 — Carga masiva desde Academic · **Depende de:** T-022, T-050 · **REQ:** REQ-009, REQ-030
+- **Nueva (2026-12-17), a raíz de P-10.** Academic es la fuente de la matriculación, y sincronizar a mano doscientas materias por periodo es una fuente de errores con fecha conocida.
+- **Criterios:**
+  - [ ] Importa materias, cursos y matriculaciones desde los endpoints de Academic.
+  - [ ] **Idempotente:** ejecutarla dos veces deja el mismo resultado que ejecutarla una.
+  - [ ] **Previsualizable:** dice qué va a crear, qué va a actualizar y qué deja fuera, antes de tocar nada.
+  - [ ] **Nunca borra:** lo que desaparece de Academic se marca, no se elimina. Detrás de una materia hay entregas y calificaciones.
+  - [ ] Corre en un worker, con informe al terminar. Ninguna petición web la ejecuta (D-03).
 
 Todas con estado `todo` y fase 5.
 

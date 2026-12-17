@@ -1,6 +1,6 @@
 {
   "name": "aula-nuxt",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@10.15.0",
@@ -33,7 +33,8 @@
     "ui:dev": "echo \"Catalogo de componentes: lo crea T-031\" && exit 1",
     "gen:module": "tsx scripts/generate-module.ts",
     "test:unit": "vitest run --project unit",
-    "test:api": "vitest run --project api"
+    "test:api": "vitest run --project api",
+    "tokens:contraste": "tsx packages/tokens/scripts/report-contrast.ts"
   },
   "dependencies": {
     "@prisma/client": "^6.1.0",

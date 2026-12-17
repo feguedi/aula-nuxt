@@ -2,6 +2,20 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versionado semántico.
 
+## [0.6.0] — 2026-12-17
+
+### Añadido
+- **T-030 (parcial) — análisis de contraste de la paleta institucional**, integrado desde la rama paralela: paleta y fórmula de WCAG 2.1 en `packages/tokens/src/color/`, script `pnpm run tokens:contraste`, 97 pruebas de contraste y [contraste-paleta.md](docs/02-architecture/contraste-paleta.md) con veinticinco tokens semánticos en español. **T-030 sigue en `todo`**: faltan las variables CSS y el cambio de tema.
+- Preguntas abiertas P-14 (rampa de grises), P-15 (colores de estado), P-16 (alto contraste) y P-17 (¿leer de Academic o de un sistema que ya lo espeja?).
+
+### Cambiado
+- **P-09, P-10 y P-11 cerradas.** Academic no tiene sandbox y es de solo lectura; la matriculación viene de Academic y aula-nuxt la guarda en tablas propias, con carga masiva; sin inscripción, aula-nuxt bloquea el acceso por su cuenta sin borrar nada.
+- `tsconfig.tools.json` incluye los scripts de los paquetes del monorepo.
+- La ficha de la rama paralela se renumera de `v0.5.0` a `v0.6.0`: las dos ramas habían subido la minor a la vez. La versión se asigna ahora **al integrar**, no al trabajar.
+
+### Observado
+- El naranja institucional `#FF6E00` da **2.80:1** sobre blanco: no es color de texto ni de control en tema claro. El azul `#004A87` no sirve como primer plano en tema oscuro. La paleta no se retocó; el documento dice qué variante usar.
+
 ## [0.5.0] — 2026-12-17
 
 ### Añadido

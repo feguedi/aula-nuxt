@@ -1,6 +1,9 @@
 # Logs
 # Ojo: `logs` a secas ignoraba docs/logs/, que es documentación versionada
-# (las fichas de versión). Solo se ignora un logs/ en la raíz.
+# (las fichas de versión), y durante la fase 1 se las tragó en silencio.
+# Por eso la regla está anclada a la raíz. La excepción de abajo ya no hace
+# falta con la regla anclada, pero se deja como cinturón y tirantes: si
+# alguien vuelve a quitar la barra inicial, docs/logs/ sigue a salvo.
 /logs/
 *.log
 npm-debug.log*

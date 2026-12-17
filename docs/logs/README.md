@@ -26,3 +26,13 @@ Solo las versiones menores llevan etiqueta de Git. Las de patch se quedan en el 
 ## Errores de versiones anteriores
 
 Un commit publicado no se reescribe. Si una versión anterior introdujo un defecto, se corrige con un commit nuevo que lo parchea, se nombra en la ficha de la versión que lo arregla y se anota en la ficha de la versión que lo introdujo, bajo **Corregido más tarde**.
+
+## Cuando hay más de una rama a la vez
+
+La numeración de versiones **no se puede repartir entre ramas**. Dos sesiones trabajando en paralelo suben la minor a la vez y las dos escriben una ficha con el mismo nombre; no hay forma de reservar un número desde una rama que no ve a la otra. Pasó el 2026-12-17 con dos `v0.5.0` distintas.
+
+La regla, a partir de entonces:
+
+- **La versión se asigna al integrar, no al trabajar.**
+- Una rama paralela escribe su ficha con el número que le parezca y una nota diciendo que es provisional.
+- Quien junta las ramas renumera la ficha, la etiqueta y `package.json`, y deja constancia del cambio en la propia ficha. No se borra la nota: explica por qué el número saltó.
