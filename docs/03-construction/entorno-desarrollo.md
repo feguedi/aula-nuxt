@@ -22,6 +22,16 @@ Copy-Item .env.example .env
 docker compose up -d db cache av
 ```
 
+| Servicio | Imagen | Puerto | Variable para moverlo |
+|---|---|---|---|
+| `db` | `postgres:16-alpine` | 5432 | `DB_PORT` |
+| `cache` | `redis:7-alpine` | 6379 | `REDIS_PORT` |
+| `av` | `clamav/clamav:1.4` | 3310 | `CLAMAV_PORT` |
+
+`av` tarda varios minutos la primera vez: descarga las firmas antes de
+declararse sano. `db` y `cache` están listos en segundos, y la aplicación
+arranca sin `av`.
+
 ```powershell
 pnpm db:migrate
 ```
@@ -97,3 +107,10 @@ pasa por Nuxt —`core/`, `worker/`, `scripts/`, `tests/`— necesita el suyo,
 - `vue-tsc` avisa de que no encuentra `vue-router/volar/sfc-route-blocks`. Es un
   desajuste entre Nuxt 4.7 y `vue-router` 4.6, que retiró ese subcamino. Es
   ruido: no afecta al resultado de la comprobación.
+
+## Sondas
+
+| Ruta | Qué contesta |
+|---|---|
+| `/api/healthz` | Si el proceso vive. No mira dependencias: que Postgres se caiga no es motivo para reiniciar el contenedor web. |
+| `/api/readyz` | Si puede atender tráfico. Comprueba Postgres y Redis y devuelve 503 si alguno falla, con la latencia de cada uno. |

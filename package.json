@@ -1,6 +1,6 @@
 {
   "name": "aula-nuxt",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@10.15.0",
@@ -37,6 +37,7 @@
     "@prisma/client": "^6.1.0",
     "ioredis": "^5.4.2",
     "nuxt": "^4.0.0",
+    "pg": "^8.13.1",
     "vue": "^3.5.13",
     "vue-router": "^4.5.0",
     "zod": "^3.24.1"
@@ -45,6 +46,7 @@
     "@nuxt/eslint": "^1.0.0",
     "@playwright/test": "^1.49.1",
     "@types/node": "^22.10.5",
+    "@types/pg": "^8.11.10",
     "@vitest/coverage-v8": "^2.1.8",
     "eslint": "^9.39.0",
     "postcss-html": "^1.8.0",

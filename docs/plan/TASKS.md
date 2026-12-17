@@ -58,12 +58,12 @@ Estados: `todo` · `doing` · `done` · `blocked`. Plantilla en [`_template-tare
 - **REQ:** REQ-906 · **ADR:** 0007
 
 ### T-011 — Infraestructura local y validación de entorno
-- **Estado:** todo · **Fase:** 1 · **Depende de:** T-010
+- **Estado:** done · **Fase:** 1 · **Depende de:** T-010 · **Versión:** v0.2.0
 - `docker-compose` con Postgres, Redis y ClamAV; validación tipada de variables de entorno al arrancar.
 - **Criterios:**
-  - [ ] `docker compose up -d` levanta los tres servicios.
-  - [ ] Falta una variable obligatoria → el proceso no arranca y dice cuál.
-  - [ ] `/healthz` y `/readyz` responden.
+  - [x] `docker compose up -d` levanta los tres servicios.
+  - [x] Falta una variable obligatoria → el proceso no arranca y dice cuál.
+  - [x] `/healthz` y `/readyz` responden.
 - **REQ:** REQ-907
 
 ### T-012 — CI y recorrido vertical desechable

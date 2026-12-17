@@ -2,6 +2,16 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versionado semántico.
 
+## [0.2.0] — 2026-12-17
+
+### Añadido
+- Infraestructura local (T-011): `compose.yaml` con PostgreSQL 16, Redis 7 y ClamAV 1.4, cada uno con su sonda de salud.
+- Validación tipada del entorno al arrancar: dieciocho variables, con mensaje que nombra cada una que falta, y rechazo del proveedor de identidad simulado en producción.
+- Sondas `/api/healthz` y `/api/readyz`, esta última con comprobación real de Postgres y Redis y respuesta 503 cuando alguno falla.
+
+### Observado
+- En `nuxt dev` un entorno inválido no tumba el proceso: Nitro captura el fallo del plugin y sirve 500. En el artefacto construido sí termina con código 1.
+
 ## [0.1.0] — 2026-12-17
 
 ### Añadido
