@@ -40,11 +40,15 @@ Fuente de verdad: el esquema de Prisma en `prisma/schema.prisma` (núcleo) y `mo
 | `context` | `level`, `instance_id`, `parent_id`, `path`, `depth` | Ruta materializada; índice sobre `path` |
 | `capability` | `name` único, `context_level` mínimo, `risk`, `component` | La declaran núcleo y módulos |
 | `role` | `shortname` único, `name`, `archetype`, niveles de contexto asignables | |
-| `role_capability` | (`role_id`, `capability`) → valor | Valores: −1000 prohibir, −1 impedir, 0 no definido, 1 permitir |
+| `role_capability` | (`role_id`, `capability`) → valor | Valores como **enumeración**: `NOT_SET`, `ALLOW`, `PREVENT`, `PROHIBIT` |
 | `role_assignment` | (`user_id`, `role_id`, `context_id`) | Se hereda hacia abajo |
 | `role_override` | (`role_id`, `capability`, `context_id`) → valor | Ajuste local |
 
 > **Invariante:** la resolución de `can()` recorre `context.path` de la raíz a la hoja. `prohibir` en cualquier nivel es definitivo.
+
+> **Cambio de T-014 (2026-12-17).** Los valores eran números (−1000, −1, 0, 1). Esos números vienen de Moodle, donde se **suman** para resolver empates entre roles. Aquí no se suman —la regla está en [ADR-0008](adr/0008-modelo-permisos.md)— así que un número no significa nada y una enumeración dice lo que es.
+>
+> `role_assignment.user_id` **todavía no tiene clave ajena**: la tabla de personas llega en T-020. Es un agujero conocido, con fecha de cierre y con criterio anotado en esa tarea.
 
 ### Estructura académica
 

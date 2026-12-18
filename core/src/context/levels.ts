@@ -59,3 +59,40 @@ export function padresPermitidos(hijo: NivelDeContexto): readonly NivelDeContext
 export function esNivelRaiz(nivel: NivelDeContexto): boolean {
   return PADRES_PERMITIDOS[nivel].length === 0
 }
+
+/**
+ * Cuánto baja cada nivel en la jerarquía.
+ *
+ * Sirve para una sola cosa, pero importante: decidir si una capacidad se
+ * puede anular en un contexto. Una capacidad declarada con nivel mínimo
+ * `COURSE` no tiene sentido por encima de un curso —`mod/assign:submit` en
+ * el sistema no significa nada— y el servicio lo rechaza.
+ *
+ * `USER` tiene el mismo rango que `CATEGORY` porque cuelga del sistema, no
+ * de una categoría; `BLOCK` tiene el mayor porque puede colgar de cualquier
+ * cosa y no quiere ser padre de nada.
+ */
+const RANGO: Readonly<Record<NivelDeContexto, number>> = {
+  SYSTEM: 0,
+  CATEGORY: 1,
+  USER: 1,
+  COURSE: 2,
+  MODULE: 3,
+  BLOCK: 4,
+}
+
+export function rangoDeNivel(nivel: NivelDeContexto): number {
+  return RANGO[nivel]
+}
+
+/**
+ * ¿Tiene sentido definir aquí una capacidad declarada con este nivel mínimo?
+ *
+ * Sí si el contexto está al mismo nivel o más abajo.
+ */
+export function admiteCapacidadDeNivel(
+  nivelDelContexto: NivelDeContexto,
+  nivelMinimo: NivelDeContexto,
+): boolean {
+  return RANGO[nivelDelContexto] >= RANGO[nivelMinimo]
+}

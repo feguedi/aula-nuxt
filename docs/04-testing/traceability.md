@@ -11,9 +11,11 @@
 | REQ-007 Sesión | ADR-0011 | T-020 | — | pendiente |
 | REQ-008 Invitación de externos | ADR-0005 | T-021 | E-02 | pendiente |
 | REQ-009 Alta desde SRH | ADR-0010 | T-022 | E-01 | pendiente |
-| REQ-010 Contextos | ADR-0008 | T-013 | `tests/unit/context-path.test.ts` + `tests/api/context.test.ts` | **cumplido (parcial: la cascada sobre asignaciones y archivos la verifican T-014 y T-016)** |
-| REQ-012 Valores de permiso | ADR-0008 | T-014 | tabla de permisos | pendiente |
-| REQ-013 Roles y asignaciones | ADR-0008 | T-014 | — | pendiente |
+| REQ-010 Contextos | ADR-0008 | T-013 | `tests/unit/context-path.test.ts` + `tests/api/context.test.ts` + `tests/api/permissions.test.ts` | **cumplido (parcial: la cascada sobre áreas de archivo la verifica T-016)** |
+| REQ-011 Capacidades | ADR-0008 | T-014 | `tests/api/permissions.test.ts` (nivel mínimo; declaración y olvido por componente) | **cumplido (parcial: el alta y baja al instalar un módulo la verifica T-017)** |
+| REQ-012 Valores de permiso | ADR-0008 | T-014 | `tests/unit/permissions-resolve.test.ts` (las 64 combinaciones) + `tests/api/permissions.test.ts` | **cumplido** |
+| REQ-013 Roles y asignaciones | ADR-0008 | T-014 | `tests/api/permissions.test.ts` (herencia y niveles asignables) | **cumplido** |
+| REQ-014 Anulaciones por contexto | ADR-0008 | T-014 | `tests/api/permissions.test.ts` (anulación local y prevención de escalada) | **cumplido** |
 | REQ-020 Categorías | — | T-040 | — | pendiente |
 | REQ-021 Curso | — | T-041 | E-03 | pendiente |
 | REQ-027 Instancias de actividad | ADR-0006 | T-043 | E-03 | pendiente |

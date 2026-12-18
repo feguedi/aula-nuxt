@@ -90,21 +90,24 @@ Estados: `todo` · `doing` · `done` · `blocked`. Plantilla en [`_template-tare
   - [x] Crear curso crea su contexto con la ruta correcta.
   - [x] Mover un curso recalcula las rutas de su contexto y de sus módulos.
   - [x] Borrar un contexto borra en cascada su descendencia.
-  - [ ] Borrar un contexto borra en cascada asignaciones y anulaciones → **lo verifica T-014**, que es quien crea esas tablas.
+  - [x] Borrar un contexto borra en cascada asignaciones y anulaciones → verificado en T-014 (`tests/api/permissions.test.ts`).
   - [ ] Borrar un contexto borra en cascada las áreas de archivo → **lo verifica T-016**.
 - **Archivos:** `core/src/context/`, `server/repositories/context.repository.ts`, `server/services/context.service.ts`, `tests/unit/context-path.test.ts`, `tests/api/context.test.ts`
 - **REQ:** REQ-010 · **ADR:** 0008
 
 ### T-014 — Roles, capacidades y `can()`
-- **Estado:** todo · **Fase:** 2 · **Depende de:** T-013
+- **Estado:** done · **Fase:** 2 · **Depende de:** T-013 · **Versión:** v0.7.0
 - **La tarea más importante del proyecto.** Resolución con los cuatro valores, herencia, anulaciones, prevención de escalada, caché con invalidación por evento.
 - **Criterios:**
-  - [ ] Batería de pruebas de tabla con las combinaciones de los cuatro valores en tres niveles.
-  - [ ] `prohibir` no se puede revertir en un nivel inferior.
-  - [ ] Nadie puede otorgar por anulación una capacidad que no posee.
-  - [ ] Cambiar una asignación invalida la caché en todas las réplicas.
-  - [ ] Resolución en lote para una página con 50 comprobaciones en una sola consulta.
-  - [ ] Borrar un contexto borra en cascada sus asignaciones de rol y sus anulaciones (criterio heredado de T-013, verificable aquí por primera vez).
+  - [x] Batería de pruebas de tabla con las combinaciones de los cuatro valores en tres niveles: las **64**, comparadas con una implementación de referencia escrita al revés.
+  - [x] `prohibir` no se puede revertir en un nivel inferior.
+  - [x] Nadie puede otorgar por anulación una capacidad que no posee.
+  - [x] Cambiar una asignación invalida la caché en todas las réplicas (contador de versión compartido en Redis).
+  - [x] Resolución en lote: 50 comprobaciones cuestan las **mismas dos consultas** que una, y hay prueba que las cuenta.
+  - [x] Borrar un contexto borra en cascada sus asignaciones de rol y sus anulaciones (criterio heredado de T-013).
+  - [x] Un rol solo se asigna en los niveles que tiene permitidos (REQ-013).
+  - [x] Una capacidad no se define por encima de su nivel mínimo (REQ-011).
+- **Archivos:** `core/src/permissions/`, `server/repositories/permission.repository.ts`, `server/services/permission.service.ts`, `server/permissions/declarations.ts`, `server/utils/permission-cache.ts`, `tests/unit/permissions-resolve.test.ts`, `tests/api/permissions.test.ts`
 - **REQ:** REQ-011 … REQ-014 · **ADR:** 0008 · **Riesgo:** R-005
 
 ### T-015 — Eventos, registro y tareas
@@ -155,6 +158,8 @@ Estados: `todo` · `doing` · `done` · `blocked`. Plantilla en [`_template-tare
   - [ ] Cerrar sesión invalida en servidor.
   - [ ] El esquema no tiene ningún campo de contraseña.
   - [ ] `AUTH_DEV_PROVIDER` no arranca con `NODE_ENV=production`.
+  - [ ] **Cerrar el agujero de T-014:** `role_assignment.user_id` pasa a tener clave ajena a la tabla de personas, con borrado en cascada. Hasta T-020 es un entero suelto, a sabiendas.
+  - [ ] Migración que limpie las asignaciones huérfanas antes de poner la clave ajena, si las hubiera.
 - **REQ:** REQ-006, REQ-007 · **ADR:** 0005 · **Prueba:** E-01
 
 ### T-021 — Invitaciones para externos

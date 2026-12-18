@@ -8,6 +8,7 @@ import {
 } from '@aula/core'
 import type { Contexto } from '../repositories/context.repository'
 import { contextRepository } from '../repositories/context.repository'
+import { invalidarPermisos } from '../utils/permission-cache'
 
 /**
  * La jerarquía de contextos.
@@ -142,6 +143,10 @@ export async function moverContexto(id: number, nuevoPadreId: number): Promise<C
     nuevoPadreId,
   })
 
+  // Mover una rama cambia quién hereda qué. La caché de permisos deja de
+  // valer para todo el mundo, no solo para quien estaba en esa rama.
+  await invalidarPermisos()
+
   const movido = await contextRepository.porId(id)
   if (!movido) throw new ContextoError(`No existe el contexto ${id}.`, 'no-encontrado')
   return movido
@@ -162,6 +167,8 @@ export async function borrarContexto(id: number): Promise<void> {
     throw new ContextoError('El contexto de sistema no se borra.', 'raiz-inamovible')
   }
   await contextRepository.borrar(id)
+  // Con el contexto se van sus asignaciones y anulaciones, por cascada.
+  await invalidarPermisos()
 }
 
 /**

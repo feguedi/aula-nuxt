@@ -10,7 +10,7 @@
  */
 
 /** Versión del contrato que el núcleo ofrece a los módulos. */
-export const CORE_CONTRACT_VERSION = '0.2.0' as const
+export const CORE_CONTRACT_VERSION = '0.3.0' as const
 
 export type { Brand } from './brand'
 export { brand } from './brand'
@@ -19,10 +19,12 @@ export { brand } from './brand'
 export type { NivelDeContexto } from './context/levels'
 export {
   NIVELES_DE_CONTEXTO,
+  admiteCapacidadDeNivel,
   admitePadre,
   esNivelDeContexto,
   esNivelRaiz,
   padresPermitidos,
+  rangoDeNivel,
 } from './context/levels'
 export {
   esDescendiente,
@@ -34,3 +36,15 @@ export {
   rutaHija,
   rutaRaiz,
 } from './context/path'
+
+// Permisos (T-014) — REQ-011 … REQ-014, ADR-0008
+export type { ValorDePermiso } from './permissions/values'
+export {
+  EXPLICACION_DEL_VALOR,
+  NOMBRE_DEL_VALOR,
+  POR_DEFECTO,
+  VALORES_DE_PERMISO,
+  esValorDePermiso,
+} from './permissions/values'
+export type { Aportacion, Decision } from './permissions/resolve'
+export { explicar, permite, resolver } from './permissions/resolve'

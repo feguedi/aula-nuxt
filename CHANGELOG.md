@@ -2,6 +2,19 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versionado semántico.
 
+## [0.7.0] — 2026-12-17
+
+### Añadido
+- **T-014 — Roles, capacidades y `can()`.** Resolución de los cuatro valores como función pura, cinco tablas, declaración de capacidades por componente, prevención de escalada, caché con invalidación en todas las réplicas y resolución en lote. 82 pruebas unitarias (las 64 combinaciones incluidas) y 25 de API.
+- `CORE_CONTRACT_VERSION` pasa a `0.3.0`.
+- El cliente de Prisma emite las consultas como eventos, lo que permite contar las de una operación en una prueba.
+
+### Cambiado
+- **ADR-0008** precisa la regla de resolución completa y documenta dónde se aparta de Moodle: aquí los valores no se suman, y a igual profundidad gana lo más restrictivo.
+- **`modelo-datos.md`**: los valores de permiso pasan de números (−1000/−1/0/1) a enumeración. Los números solo tenían sentido para sumarse.
+- `vitest.workspace.ts` fija un único trabajador para las pruebas de API: dos archivos que vacían las mismas tablas se estaban pisando.
+- T-020 recibe dos criterios nuevos: poner la clave ajena de `role_assignment.user_id` y limpiar las huérfanas.
+
 ## [0.6.1] — 2026-12-17
 
 ### Corregido

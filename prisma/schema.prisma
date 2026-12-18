@@ -70,8 +70,164 @@ model Context {
   parent   Context?  @relation("ContextTree", fields: [parentId], references: [id], onDelete: Cascade)
   children Context[] @relation("ContextTree")
 
+  // Lo que cuelga de un contexto cae con él. La cascada vive aquí, en el
+  // esquema, no en JavaScript: así no hay consulta a mano que pueda dejar
+  // una asignación de rol apuntando a un contexto que ya no existe.
+  asignaciones RoleAssignment[]
+  anulaciones  RoleOverride[]
+
   @@unique([level, instanceId])
   @@index([path])
   @@index([parentId])
   @@map("context")
+}
+
+// ---------------------------------------------------------------------------
+// Roles, capacidades y anulaciones (T-014) — REQ-011 … REQ-014, ADR-0008
+// ---------------------------------------------------------------------------
+
+/// Los cuatro valores de una capacidad.
+///
+/// `modelo-datos.md` los describía como números (−1000, −1, 0, 1). Esos
+/// números vienen de Moodle, donde se **suman** para resolver empates entre
+/// roles. Aquí no se suman —la regla de resolución está en
+/// `core/src/permissions/`— así que un número no significa nada y una
+/// enumeración dice lo que es. Ver la nota en `modelo-datos.md`.
+enum PermissionValue {
+  /// Ni concede ni quita. Es el valor por defecto de todo.
+  NOT_SET
+  /// Concede, si nada más profundo lo impide.
+  ALLOW
+  /// Deniega aquí; algo más profundo todavía puede conceder.
+  PREVENT
+  /// Deniega, y no hay nada por debajo que lo revierta.
+  PROHIBIT
+
+  @@map("permission_value")
+}
+
+/// El riesgo que asume quien concede una capacidad. Lo usa la interfaz de
+/// administración para avisar, y la revisión de seguridad de T-094.
+enum CapabilityRisk {
+  /// Sin riesgo reseñable.
+  NONE
+  /// Permite publicar contenido que otras personas verán.
+  SPAM
+  /// Permite escribir HTML que se sirve a otras personas.
+  XSS
+  /// Permite ver datos personales.
+  PERSONAL
+  /// Permite cambiar la configuración del sistema.
+  CONFIG
+
+  @@map("capability_risk")
+}
+
+/// Arquetipos de rol. Un rol nace copiando los valores por defecto de su
+/// arquetipo y a partir de ahí se edita; el arquetipo solo dice de dónde
+/// vino, no restringe lo que el rol puede hacer después.
+enum RoleArchetype {
+  ADMIN
+  MANAGER
+  COURSE_CREATOR
+  TEACHER
+  TEACHER_READONLY
+  STUDENT
+  GUEST
+  AUTHENTICATED
+
+  @@map("role_archetype")
+}
+
+/// Una capacidad: el permiso elemental que se concede o se deniega.
+///
+/// Las declaran el núcleo y cada módulo (REQ-011). `minLevel` es el nivel de
+/// contexto más alto en el que tiene sentido definirla: no se puede anular
+/// `mod/assign:submit` por encima de un curso.
+model Capability {
+  id        Int            @id @default(autoincrement())
+  /// Nombre con espacio de nombres: `core/course:view`, `mod/assign:submit`.
+  name      String         @unique @db.VarChar(120)
+  /// Quién la declara: `core`, o el nombre del módulo. Al desinstalar un
+  /// módulo se van sus capacidades y, con ellas, sus anulaciones.
+  component String         @db.VarChar(60)
+  minLevel  ContextLevel   @map("min_level")
+  risk      CapabilityRisk @default(NONE)
+  createdAt DateTime       @default(now()) @map("created_at")
+
+  valoresPorRol RoleCapability[]
+  anulaciones   RoleOverride[]
+
+  @@index([component])
+  @@map("capability")
+}
+
+/// Un rol: un conjunto de valores de capacidad, asignable en ciertos niveles.
+model Role {
+  id           Int            @id @default(autoincrement())
+  shortname    String         @unique @db.VarChar(60)
+  name         String         @db.VarChar(120)
+  archetype    RoleArchetype
+  /// Niveles de contexto en los que este rol se puede asignar (REQ-013).
+  assignableAt ContextLevel[] @map("assignable_at")
+  createdAt    DateTime       @default(now()) @map("created_at")
+
+  capacidades  RoleCapability[]
+  asignaciones RoleAssignment[]
+  anulaciones  RoleOverride[]
+
+  @@map("role")
+}
+
+/// El valor que un rol da a una capacidad, por defecto, allí donde se asigne.
+model RoleCapability {
+  roleId       Int             @map("role_id")
+  capabilityId Int             @map("capability_id")
+  value        PermissionValue
+
+  role       Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  capability Capability @relation(fields: [capabilityId], references: [id], onDelete: Cascade)
+
+  @@id([roleId, capabilityId])
+  @@map("role_capability")
+}
+
+/// Una persona tiene un rol en un contexto. Se hereda hacia los descendientes.
+///
+/// `userId` todavía **no tiene clave ajena**: la tabla de personas llega en
+/// T-020. Es un agujero conocido y con fecha de cierre, no un descuido; el
+/// criterio está anotado en T-020.
+model RoleAssignment {
+  id        Int      @id @default(autoincrement())
+  userId    Int      @map("user_id")
+  roleId    Int      @map("role_id")
+  contextId Int      @map("context_id")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  role    Role    @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  context Context @relation(fields: [contextId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, roleId, contextId])
+  @@index([userId])
+  @@index([contextId])
+  @@map("role_assignment")
+}
+
+/// Un ajuste local: en este contexto, este rol vale otra cosa para esta
+/// capacidad (REQ-014).
+model RoleOverride {
+  id           Int             @id @default(autoincrement())
+  roleId       Int             @map("role_id")
+  capabilityId Int             @map("capability_id")
+  contextId    Int             @map("context_id")
+  value        PermissionValue
+  createdAt    DateTime        @default(now()) @map("created_at")
+
+  role       Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  capability Capability @relation(fields: [capabilityId], references: [id], onDelete: Cascade)
+  context    Context    @relation(fields: [contextId], references: [id], onDelete: Cascade)
+
+  @@unique([roleId, capabilityId, contextId])
+  @@index([contextId])
+  @@map("role_override")
 }
