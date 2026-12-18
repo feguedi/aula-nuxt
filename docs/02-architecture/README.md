@@ -8,6 +8,7 @@
 | [api-contratos.md](api-contratos.md) | Diseño de la API REST, errores, paginación, autorización |
 | [capa-design-system.md](capa-design-system.md) | Las tres capas de interfaz y qué puede importar cada una |
 | [contraste-paleta.md](contraste-paleta.md) | Contraste de la paleta institucional y tokens semánticos de color |
+| [catalogo-eventos.md](catalogo-eventos.md) | Qué eventos existen, cómo se declaran y por qué los observadores no corren en la petición |
 | [diferencias-php-node.md](diferencias-php-node.md) | Dónde el modelo de ejecución de Node obliga a apartarse de Moodle |
 | [adr/](adr/) | Decisiones de arquitectura |
 
@@ -39,3 +40,4 @@
 | [0013](adr/0013-motor-de-preguntas.md) | Motor de preguntas: intentos como registro de pasos | Aceptado |
 | [0014](adr/0014-verificacion-local-sin-ci-alojado.md) | La verificación es local; no hay CI alojado | Aceptado |
 | [0015](adr/0015-servicios-auxiliares.md) | Servicios auxiliares en contenedor (antivirus, archivos, conversión) | Aceptado |
+| [0016](adr/0016-libreria-de-colas.md) | BullMQ para las colas, planificador propio | Aceptado |

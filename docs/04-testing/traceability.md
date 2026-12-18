@@ -26,6 +26,10 @@
 | REQ-052 Agregación | — | T-061 | tabla de agregación | pendiente |
 | REQ-063 Restricción de acceso | — | T-070 | E-07 | pendiente |
 | REQ-073 Notificaciones | ADR-0011 | T-072 | E-05 | pendiente |
+| REQ-080 API de eventos | ADR-0016 | T-015 | `tests/unit/events-catalog.test.ts` + `tests/api/events.test.ts` | **cumplido** |
+| REQ-081 Registro de actividad | ADR-0016 | T-015 | `tests/api/events.test.ts` (visor y retención) | **cumplido (parcial: el visor en pantalla es T-091)** |
+| REQ-082 Tareas programadas | ADR-0003 | T-015 | `tests/unit/schedule-cron.test.ts` + `tests/api/scheduler.test.ts` | **cumplido (parcial: la pantalla de administración es T-091)** |
+| REQ-083 Tareas ad hoc (colas) | ADR-0011, ADR-0016 | T-015 | `tests/api/queue.test.ts` | **cumplido** |
 | REQ-088 Activación de módulos | ADR-0006 | T-012 | E-08 | pendiente |
 | REQ-900 Accesibilidad | — | T-033 | axe | pendiente |
 | REQ-900 Contraste de color | [contraste-paleta.md](../02-architecture/contraste-paleta.md), ADR-0002 | T-030 | `packages/tokens/src/color/contrast.test.ts` | parcial — pares declarados verificados; faltan variables CSS y cambio de tema |

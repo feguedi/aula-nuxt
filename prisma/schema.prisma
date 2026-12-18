@@ -231,3 +231,125 @@ model RoleOverride {
   @@index([contextId])
   @@map("role_override")
 }
+
+// ---------------------------------------------------------------------------
+// Eventos, registro y tareas (T-015) — REQ-080 … REQ-083, ADR-0003, 0011, 0016
+// ---------------------------------------------------------------------------
+
+/// El registro de lo que ha pasado.
+///
+/// **Ningún campo de este modelo tiene clave ajena, y es a propósito.** Un
+/// registro que desaparece cuando se borra el curso del que habla no es un
+/// registro: es justo entonces cuando hace falta. El precio es que
+/// `context_id` o `course_id` pueden apuntar a filas que ya no existen, y
+/// quien lo consulte tiene que contar con ello.
+///
+/// El identificador es `Int`, no `BigInt`. Con retención configurada y el
+/// volumen de una institución, dos mil millones de filas no se alcanzan; a
+/// cambio, `BigInt` obligaría a serializar a mano en cada respuesta de API.
+/// Si alguna vez el ritmo de eventos se acerca a los diez millones anuales,
+/// toca revisarlo.
+model EventLog {
+  id            Int       @id @default(autoincrement())
+  /// Nombre del catálogo: `core.course.created`, `mod.assign.submitted`.
+  eventName     String    @map("event_name") @db.VarChar(120)
+  /// Quién lo declara. Permite retirar los eventos de un módulo al
+  /// desinstalarlo sin tener que adivinar por el prefijo del nombre.
+  component     String    @db.VarChar(60)
+  /// Quién lo provocó. Nulo cuando lo provoca el propio sistema (una tarea
+  /// programada, por ejemplo): eso no es un dato que falte, es un hecho.
+  actorId       Int?      @map("actor_id")
+  /// Sobre quién va, si va sobre alguien distinto de quien lo provocó.
+  relatedUserId Int?      @map("related_user_id")
+  contextId     Int?      @map("context_id")
+  courseId      Int?      @map("course_id")
+  objectType    String?   @map("object_type") @db.VarChar(60)
+  objectId      Int?      @map("object_id")
+  payload       Json      @default("{}")
+  ip            String?   @db.VarChar(45)
+  occurredAt    DateTime  @default(now()) @map("occurred_at")
+  /// Cuándo se entregó a los observadores. Nulo significa «todavía no», y es
+  /// lo que permite reponer los eventos que se quedaron sin repartir porque
+  /// Redis no estaba. Tiene índice parcial sobre los nulos: ver la migración.
+  dispatchedAt  DateTime? @map("dispatched_at")
+
+  @@index([occurredAt])
+  @@index([eventName, occurredAt])
+  @@index([courseId, occurredAt])
+  @@index([actorId, occurredAt])
+  @@map("event_log")
+}
+
+enum TaskResult {
+  OK
+  FAILED
+}
+
+/// Una tarea con calendario, declarada por el núcleo o por un módulo.
+///
+/// `modelo-datos.md` llamaba `classname` a este campo. Es un nombre heredado
+/// de Moodle, donde la tarea **es** una clase de PHP que se carga por su
+/// nombre. Aquí una tarea es una función registrada en un mapa, así que el
+/// campo se llama `name` y dice lo que es.
+///
+/// **No hay columna de «ejecutándose ahora».** El cerrojo vive en Redis
+/// (ADR-0003) y tenerlo también aquí daría dos verdades que se pueden
+/// contradecir: un proceso que muere a media tarea dejaría el `true` puesto
+/// para siempre, mientras que un cerrojo con caducidad se suelta solo.
+model ScheduledTask {
+  id             Int         @id @default(autoincrement())
+  component      String      @db.VarChar(60)
+  name           String      @db.VarChar(80)
+  /// Expresión de calendario de cinco campos, en **UTC**. Ver P-18.
+  schedule       String      @db.VarChar(120)
+  isEnabled      Boolean     @default(true) @map("is_enabled")
+  lastRunAt      DateTime?   @map("last_run_at")
+  lastDurationMs Int?        @map("last_duration_ms")
+  lastResult     TaskResult? @map("last_result")
+  /// El texto del último fallo, recortado. Para el visor de administración:
+  /// saber que falló sin saber por qué no sirve de nada.
+  lastError      String?     @map("last_error") @db.VarChar(1000)
+  nextRunAt      DateTime?   @map("next_run_at")
+  createdAt      DateTime    @default(now()) @map("created_at")
+
+  @@unique([component, name])
+  @@index([isEnabled, nextRunAt])
+  @@map("scheduled_task")
+}
+
+enum AdhocStatus {
+  QUEUED
+  RUNNING
+  DONE
+  FAILED
+}
+
+/// El rastro en Postgres de lo que vive en Redis.
+///
+/// ADR-0011 lo dice sin rodeos: si se pierde Redis se pierden los trabajos
+/// encolados, así que todo trabajo crítico deja rastro previo aquí. Esta
+/// tabla no es la cola —la cola es Redis— sino la prueba de que el trabajo
+/// se pidió, para poder reponerlo.
+model AdhocTask {
+  id          Int         @id @default(autoincrement())
+  queue       String      @db.VarChar(40)
+  jobName     String      @map("job_name") @db.VarChar(80)
+  /// Clave de unicidad opcional (REQ-083). Impide encolar dos veces el mismo
+  /// trabajo **mientras siga pendiente**; una vez terminado, la misma clave
+  /// vuelve a admitirse, porque «recalcular las notas del curso 5» es algo
+  /// que se pide muchas veces y nunca dos a la vez. Lo garantiza un índice
+  /// único parcial que Prisma no sabe declarar: está en la migración.
+  uniqueKey   String?     @map("unique_key") @db.VarChar(200)
+  payload     Json        @default("{}")
+  status      AdhocStatus @default(QUEUED)
+  attempts    Int         @default(0)
+  maxAttempts Int         @default(5) @map("max_attempts")
+  runAfter    DateTime    @default(now()) @map("run_after")
+  lastError   String?     @map("last_error") @db.VarChar(1000)
+  createdAt   DateTime    @default(now()) @map("created_at")
+  updatedAt   DateTime    @updatedAt @map("updated_at")
+
+  @@index([status, runAfter])
+  @@index([queue, status])
+  @@map("adhoc_task")
+}

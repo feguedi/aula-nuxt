@@ -34,6 +34,8 @@ En Node ese patrón no tiene sentido: el proceso ya está vivo, y ejecutar traba
 
 **Qué se hace:** procesos worker independientes, con planificador y bloqueo distribuido en Redis para que con varias réplicas una tarea se ejecute exactamente una vez. Ninguna funcionalidad depende de que alguien visite una página. El criterio de aceptación de T-087 ya lo exige de forma explícita.
 
+**Construido en T-015.** `worker/index.ts` es el proceso; `server/services/scheduler.service.ts`, el planificador; `server/utils/lock.ts`, el cerrojo. Hubo que añadir una segunda defensa que esta nota no anticipaba: el cerrojo impide el solape, pero no impide que una réplica con la lista de tareas rancia ejecute **a continuación** lo que otra acaba de ejecutar. Por eso, dentro del cerrojo se vuelve a leer la fila antes de actuar. Está explicado en el propio servicio y tiene prueba propia.
+
 ---
 
 ## D-03 — No hay `max_execution_time` ni `memory_limit` por petición
@@ -201,3 +203,24 @@ De modo que la regla para la fase 4 es:
 **Entra como criterio de T-033** (componentes base): cada componente que acepta interacción declara su estado de carga, y hay una prueba que lo verifica.
 
 **Lo que queda por vigilar:** un esqueleto que tarda poco parpadea y molesta más que esperar. En la fase 4 hay que fijar un retraso mínimo antes de mostrarlo. Es ajuste, no decisión de arquitectura.
+
+---
+
+## D-12 — Un fallo no capturado tumba el proceso entero, no solo la petición
+
+**Estado:** Resuelto · **Afecta a:** T-015, todos los workers · **Detectado en:** T-015 · **ADR:** 0003, 0016
+
+En PHP, un error fatal mata **la petición**. El resto del sitio ni se entera: el siguiente visitante estrena intérprete. Por eso Moodle puede permitirse que un observador mal escrito reviente; el daño llega hasta el borde de esa petición y ahí se queda.
+
+En Node no hay ese borde. Un worker es un proceso que vive días, atiende cuatro colas y lleva el planificador. Una promesa rechazada sin capturar en el manejador de un solo trabajo termina el proceso —`unhandledRejection` es fatal por defecto desde Node 15—, y con él se van **las otras tres colas y el planificador**. Un fallo en el envío de un correo deja sin ejecutarse la limpieza del registro, que no tiene nada que ver.
+
+La diferencia no es de grado. En Moodle, el radio de daño de un observador roto es una petición; aquí, de partida, es todo el trabajo de fondo de la instalación.
+
+**Qué se hace.**
+
+1. **Nada de trabajo se ejecuta en el proceso web.** Los observadores no corren en la petición: se encolan. El proceso web no tiene manejadores de trabajos que puedan tumbarlo.
+2. **Cada trabajo corre dentro del consumidor de BullMQ**, que captura el fallo, lo convierte en un reintento con retroceso y acaba dejándolo en la cola de fallidos. Un trabajo que revienta no sale de su cola.
+3. **El bucle del planificador no se rompe nunca.** Cada pasada va envuelta: si falla —Postgres reiniciándose, por ejemplo—, se anota y se reintenta a la siguiente. Un planificador que se muere en silencio es una avería que nadie ve hasta días después.
+4. **Las tareas que fallan se replanifican como si hubieran ido bien**, con su error anotado. Reintentar de inmediato una tarea rota es cómo se llena un disco de registro en una noche. Para el trabajo que sí debe reintentarse están las colas.
+
+**Lo que queda por vigilar:** la regla 1 depende de que nadie registre un manejador de trabajo en el proceso web «porque es más cómodo». Merece una comprobación automática cuando haya módulos (T-017).

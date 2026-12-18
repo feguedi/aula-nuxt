@@ -5,6 +5,8 @@ import { contextRepository } from '../repositories/context.repository'
 import type { Contexto } from '../repositories/context.repository'
 import { usePrisma } from '../utils/prisma'
 import { escribirCache, invalidarPermisos, leerCache } from '../utils/permission-cache'
+import { CAPACIDAD_ANULADA, ROL_ASIGNADO, ROL_RETIRADO } from '../events/declarations'
+import { emitir } from './event.service'
 
 /**
  * `can(persona, capacidad, contexto)`.
@@ -186,6 +188,17 @@ export async function asignarRol(entrada: {
     update: {},
   })
   await invalidarPermisos()
+
+  // Aquí sí se sabe quién actúa: `quienAsigna` ya viene en la entrada porque
+  // hizo falta para comprobar su permiso. Repartir roles es de lo primero
+  // que mira una auditoría, así que el evento lleva actor y destinatario.
+  await emitir(ROL_ASIGNADO, {
+    actorId: entrada.quienAsigna,
+    relatedUserId: entrada.userId,
+    contextId: entrada.contextId,
+    objeto: { tipo: 'role', id: entrada.roleId },
+    datos: { roleId: rol.id, rol: rol.shortname },
+  })
 }
 
 /** Quita un rol. Invalida la caché igual que asignarlo. */
@@ -201,10 +214,26 @@ export async function quitarRol(entrada: {
       'sin-permiso-para-asignar',
     )
   }
-  await usePrisma().roleAssignment.deleteMany({
+  const { count } = await usePrisma().roleAssignment.deleteMany({
     where: { userId: entrada.userId, roleId: entrada.roleId, contextId: entrada.contextId },
   })
   await invalidarPermisos()
+
+  // Si no había nada que quitar, no ha pasado nada que registrar. Un evento
+  // por cada intento sin efecto convertiría el registro en ruido.
+  if (count === 0) return
+
+  const rol = await usePrisma().role.findUnique({
+    where: { id: entrada.roleId },
+    select: { shortname: true },
+  })
+  await emitir(ROL_RETIRADO, {
+    actorId: entrada.quienAsigna,
+    relatedUserId: entrada.userId,
+    contextId: entrada.contextId,
+    objeto: { tipo: 'role', id: entrada.roleId },
+    datos: { roleId: entrada.roleId, rol: rol?.shortname ?? String(entrada.roleId) },
+  })
 }
 
 /**
@@ -301,6 +330,13 @@ export async function anular(entrada: {
     update: { value: entrada.valor },
   })
   await invalidarPermisos()
+
+  await emitir(CAPACIDAD_ANULADA, {
+    actorId: entrada.quienAnula,
+    contextId: entrada.contextId,
+    objeto: { tipo: 'capability', id: capacidad.id },
+    datos: { roleId: entrada.roleId, capacidad: entrada.capacidad, valor: entrada.valor },
+  })
 }
 
 /**

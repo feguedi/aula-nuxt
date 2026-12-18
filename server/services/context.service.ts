@@ -9,6 +9,8 @@ import {
 import type { Contexto } from '../repositories/context.repository'
 import { contextRepository } from '../repositories/context.repository'
 import { invalidarPermisos } from '../utils/permission-cache'
+import { CONTEXTO_BORRADO, CONTEXTO_CREADO, CONTEXTO_MOVIDO } from '../events/declarations'
+import { emitir } from './event.service'
 
 /**
  * La jerarquía de contextos.
@@ -88,11 +90,25 @@ export async function crearContexto(entrada: EntradaDeContexto): Promise<Context
     )
   }
 
-  return contextRepository.insertar({
+  const creado = await contextRepository.insertar({
     level: entrada.level,
     instanceId: entrada.instanceId,
     padre,
   })
+
+  // `actorId` va en nulo porque todavía no hay sesión: la persona que actúa
+  // llega con T-020. No se inventa un cero ni un «sistema»: nulo quiere
+  // decir «no consta», que es exactamente la verdad hoy.
+  await emitir(CONTEXTO_CREADO, {
+    contextId: creado.id,
+    datos: {
+      nivel: creado.level,
+      instanceId: creado.instanceId,
+      parentId: creado.parentId,
+    },
+  })
+
+  return creado
 }
 
 /**
@@ -149,6 +165,16 @@ export async function moverContexto(id: number, nuevoPadreId: number): Promise<C
 
   const movido = await contextRepository.porId(id)
   if (!movido) throw new ContextoError(`No existe el contexto ${id}.`, 'no-encontrado')
+
+  await emitir(CONTEXTO_MOVIDO, {
+    contextId: movido.id,
+    datos: {
+      rutaVieja: contexto.path,
+      rutaNueva: movido.path,
+      descendientes: await contextRepository.contarDescendientes(movido.path),
+    },
+  })
+
   return movido
 }
 
@@ -166,9 +192,24 @@ export async function borrarContexto(id: number): Promise<void> {
   if (esNivelRaiz(contexto.level)) {
     throw new ContextoError('El contexto de sistema no se borra.', 'raiz-inamovible')
   }
+  // Se cuenta antes de borrar: después ya no hay a quién contar.
+  const descendientes = await contextRepository.contarDescendientes(contexto.path)
+
   await contextRepository.borrar(id)
   // Con el contexto se van sus asignaciones y anulaciones, por cascada.
   await invalidarPermisos()
+
+  // El evento se emite **después** del borrado y sobrevive a él: el registro
+  // no tiene clave ajena al contexto justamente para que el rastro de que
+  // algo se borró no se borre con ello.
+  await emitir(CONTEXTO_BORRADO, {
+    contextId: contexto.id,
+    datos: {
+      nivel: contexto.level,
+      instanceId: contexto.instanceId,
+      descendientes,
+    },
+  })
 }
 
 /**

@@ -46,6 +46,10 @@ Fuente de verdad: el esquema de Prisma en `prisma/schema.prisma` (núcleo) y `mo
 
 > **Invariante:** la resolución de `can()` recorre `context.path` de la raíz a la hoja. `prohibir` en cualquier nivel es definitivo.
 
+> **Cambio de T-015 (2026-12-17).** `scheduled_task.classname` pasa a llamarse `name`. `classname` viene de Moodle, donde una tarea **es** una clase de PHP que se carga por su nombre; aquí una tarea es una función registrada en un mapa, así que el campo dice lo que es. Se le añaden `last_duration_ms` y `last_error`, que REQ-082 pide para el visor de administración: saber que algo falló sin saber por qué no sirve de nada.
+>
+> `event_log` **no tiene ninguna clave ajena**, a propósito: un registro que desaparece cuando se borra el curso del que habla no es un registro. Ver [catalogo-eventos.md](catalogo-eventos.md).
+
 > **Cambio de T-014 (2026-12-17).** Los valores eran números (−1000, −1, 0, 1). Esos números vienen de Moodle, donde se **suman** para resolver empates entre roles. Aquí no se suman —la regla está en [ADR-0008](adr/0008-modelo-permisos.md)— así que un número no significa nada y una enumeración dice lo que es.
 >
 > `role_assignment.user_id` **todavía no tiene clave ajena**: la tabla de personas llega en T-020. Es un agujero conocido, con fecha de cierre y con criterio anotado en esa tarea.
@@ -120,7 +124,7 @@ Fuente de verdad: el esquema de Prisma en `prisma/schema.prisma` (núcleo) y `mo
 | `plugin` | `component` único, `type`, `version_installed`, `is_enabled`, `settings jsonb` |
 | `config` | `component`, `name`, `value` — ajustes del sitio |
 | `event_log` | `event_name`, `actor_id`, `related_user_id`, `context_id`, `course_id`, `object_type`, `object_id`, `payload jsonb`, `ip`, `occurred_at` |
-| `scheduled_task` | `component`, `classname`, expresión de calendario, `is_enabled`, `last_run_at`, `last_result`, `next_run_at` |
+| `scheduled_task` | `component`, `name`, expresión de calendario, `is_enabled`, `last_run_at`, `last_duration_ms`, `last_result`, `last_error`, `next_run_at` |
 | `adhoc_task` | `queue`, `payload jsonb`, `attempts`, `run_after`, `status` — refleja en Postgres lo que vive en Redis, para no perder trabajo crítico |
 | `notification` | `user_id`, `type`, `subject`, `body`, `read_at`, `context_id` |
 | `calendar_event` | `scope` (usuario/grupo/curso/categoría/sitio), `instance_id`, `component`, `name`, `start_at`, `duration`, `module_name`, `event_type` |

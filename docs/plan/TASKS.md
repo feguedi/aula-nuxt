@@ -111,13 +111,19 @@ Estados: `todo` · `doing` · `done` · `blocked`. Plantilla en [`_template-tare
 - **REQ:** REQ-011 … REQ-014 · **ADR:** 0008 · **Riesgo:** R-005
 
 ### T-015 — Eventos, registro y tareas
-- **Estado:** todo · **Fase:** 2 · **Depende de:** T-013
+- **Estado:** done · **Fase:** 2 · **Depende de:** T-013 · **Versión:** v0.8.0
 - Bus de eventos tipado, almacén de registro, planificador con bloqueo distribuido, colas con reintentos.
 - **Criterios:**
-  - [ ] Un observador que falla no tumba la petición.
-  - [ ] Con dos réplicas de worker, una tarea programada se ejecuta exactamente una vez.
-  - [ ] Un trabajo fallido reintenta con retroceso exponencial y acaba en la cola de fallidos.
-- **REQ:** REQ-080 … REQ-083 · **ADR:** 0003, 0011
+  - [x] Un observador que falla no tumba la petición: **no se ejecuta en ella**. Emitir encola; atiende el worker.
+  - [x] Con dos réplicas de worker, una tarea programada se ejecuta exactamente una vez. Probado por los dos caminos: pasadas solapadas (cerrojo) y réplica con la lista rancia (relectura).
+  - [x] Un trabajo fallido reintenta con retroceso exponencial y acaba en la cola de fallidos, con BullMQ y Redis de verdad.
+  - [x] El catálogo de eventos está documentado y es tipado en TypeScript (REQ-080).
+  - [x] Un trabajo con clave de unicidad no se encola dos veces mientras siga pendiente, y vuelve a admitirse una vez cumplido (REQ-083).
+  - [x] El visor filtra por curso, persona, fecha y tipo, con retención configurable (REQ-081).
+  - [x] Queda anotado última ejecución, duración, resultado y próxima vez, y se puede lanzar a mano (REQ-082).
+  - [x] Sincronizar lo declarado **no pisa** lo que cambió quien administra.
+- **Archivos:** `core/src/events/`, `core/src/schedule/`, `server/events/`, `server/tasks/`, `server/services/{event,queue,scheduler}.service.ts`, `server/utils/{queue,lock}.ts`, `worker/index.ts`, `tests/unit/{events-catalog,schedule-cron}.test.ts`, `tests/api/{events,queue,scheduler}.test.ts`
+- **REQ:** REQ-080 … REQ-083 · **ADR:** 0003, 0011, **0016** · **Diferencias:** D-02, **D-12**
 
 ### T-016 — API de archivos
 - **Estado:** todo · **Fase:** 2 · **Depende de:** T-014
@@ -143,7 +149,10 @@ Estados: `todo` · `doing` · `done` · `blocked`. Plantilla en [`_template-tare
   - [ ] Habilitarlo de nuevo recupera sus datos intactos.
   - [ ] El núcleo no importa de ningún módulo (lint).
   - [ ] Un módulo no importa de otro módulo (lint).
-- **REQ:** REQ-086 … REQ-089 · **ADR:** 0006 · **Diferencias:** D-04
+  - [ ] Deshabilitar un módulo retira sus observadores (`olvidarObservadoresDe`), sus tareas declaradas (`olvidarTareasDeclaradasDe`) y sus filas de `scheduled_task` (`olvidarTareasDe`). Las tres funciones existen desde T-015 y están sin usar hasta aquí.
+  - [ ] **Comprobación de que nadie registra manejadores de trabajos en el proceso web** (D-12): si alguien lo hace «porque es más cómodo», un trabajo que revienta tumba el servidor web entero.
+  - [ ] El manifiesto valida el calendario de cada tarea con `esExpresionValida` antes de instalar, y rechaza el módulo si no se puede interpretar.
+- **REQ:** REQ-086 … REQ-089 · **ADR:** 0006 · **Diferencias:** D-04, D-12
 
 ---
 

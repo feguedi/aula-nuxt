@@ -1,6 +1,6 @@
 {
   "name": "aula-nuxt",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@10.15.0",
@@ -38,6 +38,8 @@
   },
   "dependencies": {
     "@prisma/client": "^6.1.0",
+    "bullmq": "^6.7.15",
+    "cron-parser": "^5.10.7",
     "ioredis": "^5.4.2",
     "nuxt": "^4.0.0",
     "pg": "^8.13.1",

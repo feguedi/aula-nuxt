@@ -10,7 +10,7 @@
  */
 
 /** Versión del contrato que el núcleo ofrece a los módulos. */
-export const CORE_CONTRACT_VERSION = '0.3.0' as const
+export const CORE_CONTRACT_VERSION = '0.4.0' as const
 
 export type { Brand } from './brand'
 export { brand } from './brand'
@@ -48,3 +48,21 @@ export {
 } from './permissions/values'
 export type { Aportacion, Decision } from './permissions/resolve'
 export { explicar, permite, resolver } from './permissions/resolve'
+
+// Eventos (T-015) — REQ-080, ADR-0016
+export type { DatosDe, DefinicionDeEvento } from './events/catalog'
+export {
+  EventoMalDefinido,
+  FORMA_DEL_NOMBRE,
+  definirEvento,
+  prefijoDelComponente,
+} from './events/catalog'
+
+// Calendario de tareas (T-015) — REQ-082, ADR-0003
+export {
+  ExpresionInvalida,
+  ZONA,
+  esExpresionValida,
+  proximaEjecucion,
+  proximasEjecuciones,
+} from './schedule/cron'

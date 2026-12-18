@@ -67,6 +67,12 @@ const esquema = z.object({
   FILE_STORAGE_DRIVER: z.enum(['local', 's3']).default('local'),
   FILE_STORAGE_PATH: z.string().default('./.data/files'),
 
+  /// Días que se conserva el registro de actividad (REQ-081). Cero significa
+  /// conservarlo para siempre: hay obligaciones de auditoría que lo exigen.
+  /// Vivirá en la tabla `config` cuando T-091 traiga la administración del
+  /// sitio; hasta entonces, una variable de entorno es configuración honesta.
+  EVENT_LOG_RETENTION_DAYS: z.coerce.number().int().nonnegative().default(365),
+
   CLAMAV_HOST: z.string().default('localhost'),
   CLAMAV_PORT: z.coerce.number().int().positive().default(3310),
 

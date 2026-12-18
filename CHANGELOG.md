@@ -2,6 +2,26 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versionado semántico.
 
+## [0.8.0] — 2026-12-17
+
+### Añadido
+- **T-015 — Eventos, registro y tareas.** Catálogo de eventos tipado (un evento es un valor, no una cadena), almacén de registro con visor filtrable y retención, planificador con cerrojo distribuido en Redis, y colas con reintentos sobre BullMQ. 39 pruebas unitarias y 51 de API.
+- `worker/index.ts`: el proceso worker, que hasta ahora no existía pese a estar en `package.json`.
+- **ADR-0016**: BullMQ para las colas, planificador propio, `cron-parser` para el calendario.
+- **D-12**: en Node, un fallo no capturado tumba el proceso entero, no solo la petición.
+- **P-18**: las tareas se planifican en UTC; queda por decidir si deben entenderse en hora institucional.
+- `docs/02-architecture/catalogo-eventos.md`.
+- `EVENT_LOG_RETENTION_DAYS` en el entorno.
+- `CORE_CONTRACT_VERSION` pasa a `0.4.0`.
+
+### Corregido
+- `esExpresionValida` exige **exactamente cinco campos**. `cron-parser` aceptaba `* * *` y la cadena vacía rellenando lo que faltaba, con lo que un calendario mal escrito habría corrido a una cadencia que nadie pidió.
+- El cerrojo distribuido no se renovaba cuando su caducidad era menor de dos segundos: el suelo de un segundo en el intervalo de renovación llegaba tarde. Ahora se renueva cada tercio, con suelo de 50 ms.
+
+### Cambiado
+- **`modelo-datos.md`**: `scheduled_task.classname` pasa a `name` —aquí una tarea es una función registrada, no una clase de PHP cargada por nombre— y gana `last_duration_ms` y `last_error`, que REQ-082 pide para el visor.
+- Los servicios de contexto y permisos emiten sus eventos.
+
 ## [0.7.0] — 2026-12-17
 
 ### Añadido
